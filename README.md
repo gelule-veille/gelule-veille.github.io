@@ -1,1 +1,28 @@
-# gelule-veille.github.io
+# G.E.L.U.L.E.S — site web
+
+Site statique (HTML, CSS, JavaScript), sans serveur ni outil de construction.
+Publié avec GitHub Pages depuis la branche `main`, à la racine.
+
+## Contenu
+
+- `index.html` : accueil (numéros, recherche, carte, outils, abonnement)
+- `lectures.html` : toutes les lectures dans un tableau triable
+- `assets/js/data.js` : **toutes les données** (numéros, lectures, lieux de la carte, outils)
+- `numeros/` : PDF des numéros
+- `outils/` : plaquettes et grilles à télécharger (PDF et Word)
+- `assets/img/pages/` : pages des numéros pour le feuilletage (`n<numéro>-<page>.webp`)
+
+## Ajouter un numéro chaque mois
+
+1. Déposer le PDF dans `numeros/` et les images de ses pages dans `assets/img/pages/`.
+2. Dans `assets/js/data.js` :
+   - ajouter le numéro en tête de `ISSUES` (et passer `isNew` à `false` sur l'ancien) ;
+   - ajouter ses lectures dans `DATA` (titre, source, date, pays, lien, résumé, thèmes `tags`, lieux `pl`) ;
+   - ajouter dans `PLACES` les nouveaux lieux de la carte (coordonnées en % de la carte).
+3. Mettre à jour la date du prochain numéro dans `index.html` (« Le n°… arrive le … »).
+
+## À brancher
+
+- Abonnement : le formulaire n'envoie encore rien (service d'envoi à choisir).
+- Adresse de contact pour « Proposer un outil ».
+- Mentions légales.

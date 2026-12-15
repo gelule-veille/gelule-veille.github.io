@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toutes les lectures · G.E.L.U.L.E.S</title>
+<meta name="description" content="Toutes les études et tous les articles résumés dans G.E.L.U.L.E.S, à trier et filtrer.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/lectures.css">
+</head>
+<body>
+<div style="font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--ground); min-height: 100vh">
+
+<header style="background: var(--panel); border-bottom: 1px solid var(--line)">
+<div class="wrap hdr">
+<a href="./" style="display: flex; margin-right: auto"><img class="logo" src="assets/img/logo.svg" alt="G.E.L.U.L.E.S, accueil" width="139" height="52"></a>
+<a href="./#numeros" class="press" style="font-weight: 700; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink)">Les numéros</a>
+</div>
+</header>
+
+<main class="wrap rise" style="padding-top: 28px; padding-bottom: 64px">
+<p style="margin: 0 0 16px"><a href="./" style="font-weight: 700; display: inline-flex; gap: 6px; align-items: center; padding: 8px 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Accueil</a></p>
+<h1 class="h1">Toutes les lectures</h1>
+<p class="lead">Les <span data-total></span> études et articles parus dans les numéros 1 à 3. Cliquez sur un titre pour ouvrir la source, ou sur un en-tête de colonne pour trier.</p>
+
+<div class="tools">
+<form role="search" class="sb" id="tf">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3350" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<label for="qt" class="visually-hidden">Filtrer les lectures</label>
+<input id="qt" type="search" autocomplete="off" placeholder="Un mot, un pays, un auteur…" style="flex: 1 1 auto; min-width: 0; font: 500 16px/1.2 Manrope, sans-serif; border: 0; padding: 12px 0; background: transparent; color: var(--ink); outline: none">
+</form>
+<label style="display: flex; gap: 8px; align-items: center; font-weight: 600">Numéro
+<select id="num" style="font: 600 16px/1.2 Manrope, sans-serif; padding: 12px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); min-height: 48px">
+<option value="all">Tous</option>
+<option value="3">N°3, décembre</option>
+<option value="2">N°2, novembre</option>
+<option value="1">N°1, octobre</option>
+</select>
+</label>
+</div>
+
+<div class="chips" id="themes"></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px">
+<p id="count" style="margin: 0; margin-right: auto; font-weight: 700" aria-live="polite"></p>
+<div class="mobsort"><span>Trier :</span>
+<button type="button" class="chip" data-sort="date">Date</button>
+<button type="button" class="chip" data-sort="num">Numéro</button>
+<button type="button" class="chip" data-sort="title">Titre</button>
+</div>
+<button type="button" class="press" id="clear" hidden style="font: 700 14px/1 Manrope, sans-serif; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer">Effacer les filtres</button>
+</div>
+
+<div class="box">
+<table>
+<thead>
+<tr>
+<th style="width: 70px"><button type="button" class="srt" data-sort="num">N° <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button></th>
+<th><button type="button" class="srt" data-sort="title">Titre <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button></th>
+<th class="plain" style="width: 22%">Auteurs · source</th>
+<th style="width: 100px"><button type="button" class="srt" data-sort="date">Date <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button></th>
+<th class="plain" style="width: 16%">Pays</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="empty" hidden style="margin: 0; padding: 24px; color: var(--ink-2)">Aucune lecture ne correspond. Essayez un mot plus court ou retirez un filtre.</p>
+</div>
+</main>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/lectures.js"></script>
+</body>
+</html>
