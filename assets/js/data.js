@@ -16,7 +16,10 @@ window.GELULES = {
    "cover": "assets/img/pages/n3-1.webp",
    "aria": "N°3, décembre 2026 : feuilleter ou télécharger",
    "pdf": "numeros/GELULES-n03-decembre-2026.pdf",
-   "pdfName": "GELULES-n03-decembre-2026.pdf"
+   "pdfName": "GELULES-n03-decembre-2026.pdf",
+   "video": "videos/GELULES-n03-JT.mp4",
+   "videoPoster": "assets/img/videos/jt-n03.webp",
+   "videoDur": "3 min 13"
   },
   {
    "n": 2,
@@ -33,7 +36,10 @@ window.GELULES = {
    "cover": "assets/img/pages/n2-1.webp",
    "aria": "N°2, novembre 2026 : feuilleter ou télécharger",
    "pdf": "numeros/GELULES-n02-novembre-2026.pdf",
-   "pdfName": "GELULES-n02-novembre-2026.pdf"
+   "pdfName": "GELULES-n02-novembre-2026.pdf",
+   "video": "videos/GELULES-n02-JT.mp4",
+   "videoPoster": "assets/img/videos/jt-n02.webp",
+   "videoDur": "3 min"
   },
   {
    "n": 1,
@@ -355,7 +361,9 @@ window.GELULES = {
    "pl": [
     "chine"
    ],
-   "res": "Revue des données sur les effets de la prégabaline à forte dose, de la clinique aux mécanismes neuronaux. Les auteurs insistent sur le potentiel addictif et une neurotoxicité associée. Première synthèse qui relie les effets recherchés dans la rue aux données neurobiologiques."
+   "res": "Revue des données sur les effets de la prégabaline à forte dose, de la clinique aux mécanismes neuronaux. Les auteurs insistent sur le potentiel addictif et une neurotoxicité associée. Première synthèse qui relie les effets recherchés dans la rue aux données neurobiologiques.",
+   "thumb": "assets/img/extraits/n1-00.webp",
+   "tpage": 1
   },
   {
    "t": "Signaux d'effets indésirables de la prégabaline par âge (FAERS)",
@@ -370,7 +378,9 @@ window.GELULES = {
    "pl": [
     "usa"
    ],
-   "res": "Analyse de la base américaine de pharmacovigilance par tranche d'âge. Chez les 18-64 ans, ce sont surtout le sevrage, la dépendance et les idées suicidaires qui ressortent, et non chez les patients âgés traités pour des douleurs."
+   "res": "Analyse de la base américaine de pharmacovigilance par tranche d'âge. Chez les 18-64 ans, ce sont surtout le sevrage, la dépendance et les idées suicidaires qui ressortent, et non chez les patients âgés traités pour des douleurs.",
+   "thumb": "assets/img/extraits/n1-01.webp",
+   "tpage": 1
   },
   {
    "t": "Soignants saoudiens face au reclassement des gabapentinoïdes",
@@ -387,7 +397,9 @@ window.GELULES = {
    "pl": [
     "ksa"
    ],
-   "res": "Enquête auprès de soignants saoudiens après le reclassement des gabapentinoïdes : 68,8 % jugent la prescription plus difficile que celle du tramadol. Utile pour réfléchir aux effets de bord d'un durcissement réglementaire."
+   "res": "Enquête auprès de soignants saoudiens après le reclassement des gabapentinoïdes : 68,8 % jugent la prescription plus difficile que celle du tramadol. Utile pour réfléchir aux effets de bord d'un durcissement réglementaire.",
+   "thumb": "assets/img/extraits/n1-02.webp",
+   "tpage": 1
   },
   {
    "t": "Opioïdes + gabapentinoïdes après prothèse articulaire : surdoses et effets indésirables",
@@ -405,7 +417,9 @@ window.GELULES = {
    "pl": [
     "usa"
    ],
-   "res": "Risque de surdose et d'événements indésirables quand opioïdes et gabapentinoïdes sont associés après une prothèse articulaire."
+   "res": "Risque de surdose et d'événements indésirables quand opioïdes et gabapentinoïdes sont associés après une prothèse articulaire.",
+   "thumb": "assets/img/extraits/n1-03.webp",
+   "tpage": 1
   },
   {
    "t": "Saisies en Algérie (7 saisies, ≈ 2,5 millions de gélules)",
@@ -422,7 +436,9 @@ window.GELULES = {
    "pl": [
     "alg"
    ],
-   "res": "Une quinzaine de saisies record en Algérie début octobre : près de 2,5 millions de gélules, surtout dosées à 300 mg, le dosage aussi décrit sur les marchés de rue français."
+   "res": "Une quinzaine de saisies record en Algérie début octobre : près de 2,5 millions de gélules, surtout dosées à 300 mg, le dosage aussi décrit sur les marchés de rue français.",
+   "thumb": "assets/img/extraits/n1-04.webp",
+   "tpage": 2
   },
   {
    "t": "Dubaï : 2,3 tonnes de pilules et psychotropes, dont du Lyrica",
@@ -439,7 +455,9 @@ window.GELULES = {
    "pl": [
     "uae"
    ],
-   "res": "La police de Dubaï annonce 14 arrestations et 113 cartons saisis : Lyrica, méthamphétamine, Xanax, tramadol. Valeur estimée à 115 millions de dirhams."
+   "res": "La police de Dubaï annonce 14 arrestations et 113 cartons saisis : Lyrica, méthamphétamine, Xanax, tramadol. Valeur estimée à 115 millions de dirhams.",
+   "thumb": "assets/img/extraits/n1-05.webp",
+   "tpage": 2
   },
   {
    "t": "Rapport TREND Bordeaux / Nouvelle-Aquitaine 2025",
@@ -457,7 +475,9 @@ window.GELULES = {
    "pl": [
     "bordeaux"
    ],
-   "res": "Le rapport signale une diffusion croissante de la prégabaline à Bordeaux et à Pau. Elle est très visible chez des publics migrants, et la consommation a souvent commencé avant l'arrivée en France."
+   "res": "Le rapport signale une diffusion croissante de la prégabaline à Bordeaux et à Pau. Elle est très visible chez des publics migrants, et la consommation a souvent commencé avant l'arrivée en France.",
+   "thumb": "assets/img/extraits/n1-06.webp",
+   "tpage": 2
   },
   {
    "t": "Usage de prégabaline et surdoses après les mesures publiques et la médiatisation",
@@ -474,7 +494,9 @@ window.GELULES = {
    "pl": [
     "aus"
    ],
-   "res": "Australie, 2016-2024 : l'usage culmine en 2018 puis baisse après la médiatisation et le resserrement des conditions de prescription. Fin 2021, la dispensation est 25 % sous la tendance attendue et les appels pour surdose 47 % en dessous."
+   "res": "Australie, 2016-2024 : l'usage culmine en 2018 puis baisse après la médiatisation et le resserrement des conditions de prescription. Fin 2021, la dispensation est 25 % sous la tendance attendue et les appels pour surdose 47 % en dessous.",
+   "thumb": "assets/img/extraits/n2-07.webp",
+   "tpage": 1
   },
   {
    "t": "Prégabaline : plaidoyer pour lever le pied sur un antalgique médiocre",
@@ -489,7 +511,9 @@ window.GELULES = {
    ],
    "pub": "Patients douloureux",
    "pl": [],
-   "res": "Éditorial du BMJ : le bénéfice antalgique de la prégabaline est jugé modeste. L'auteur propose de la réserver aux indications où un effet est démontré (neuropathie diabétique, fibromyalgie)."
+   "res": "Éditorial du BMJ : le bénéfice antalgique de la prégabaline est jugé modeste. L'auteur propose de la réserver aux indications où un effet est démontré (neuropathie diabétique, fibromyalgie).",
+   "thumb": "assets/img/extraits/n2-08.webp",
+   "tpage": 1
   },
   {
    "t": "Fentanyl et prégabaline en centre méthadone : prescription et usage pirate",
@@ -506,7 +530,9 @@ window.GELULES = {
    "pl": [
     "tlv"
    ],
-   "res": "Clinique méthadone de Tel-Aviv, 2021-2025 : le fentanyl baisse après les restrictions de prescription d'opioïdes, la prégabaline reste entre 11 et 16 % des analyses d'urine, et un tiers des patients qui prennent du fentanyl en prennent aussi."
+   "res": "Clinique méthadone de Tel-Aviv, 2021-2025 : le fentanyl baisse après les restrictions de prescription d'opioïdes, la prégabaline reste entre 11 et 16 % des analyses d'urine, et un tiers des patients qui prennent du fentanyl en prennent aussi.",
+   "thumb": "assets/img/extraits/n2-09.webp",
+   "tpage": 1
   },
   {
    "t": "Ce que patients et soignants attendent d'une recommandation de déprescription des gabapentinoïdes",
@@ -523,7 +549,9 @@ window.GELULES = {
    "pl": [
     "aus"
    ],
-   "res": "Entretiens avec 25 patients, proches et soignants en Australie. Les patients décrivent des parcours sans repères pour arrêter, et demandent à être associés à la future recommandation de diminution."
+   "res": "Entretiens avec 25 patients, proches et soignants en Australie. Les patients décrivent des parcours sans repères pour arrêter, et demandent à être associés à la future recommandation de diminution.",
+   "thumb": "assets/img/extraits/n2-10.webp",
+   "tpage": 1
   },
   {
    "t": "Usage non prescrit des gabapentinoïdes dans un large échantillon international",
@@ -538,7 +566,9 @@ window.GELULES = {
    ],
    "pub": "Personnes qui consomment",
    "pl": [],
-   "res": "Global Drug Survey 2021, près de 25 000 répondants. Parmi ceux qui ont déjà pris des gabapentinoïdes, plus de la moitié les obtenaient hors de leur propre ordonnance (marché, dons, ordonnance d'un tiers). Les auteurs appellent à des mesures ciblées de réduction des risques."
+   "res": "Global Drug Survey 2021, près de 25 000 répondants. Parmi ceux qui ont déjà pris des gabapentinoïdes, plus de la moitié les obtenaient hors de leur propre ordonnance (marché, dons, ordonnance d'un tiers). Les auteurs appellent à des mesures ciblées de réduction des risques.",
+   "thumb": "assets/img/extraits/n2-11.webp",
+   "tpage": 2
   },
   {
    "t": "Médoc and the city (Lyrica's lyrics)",
@@ -556,7 +586,9 @@ window.GELULES = {
    "pl": [
     "lyon"
    ],
-   "res": "Ethnographie menée de 2019 à 2025 autour de la place du Pont, à Lyon. Pour de jeunes Algériens souvent sans papiers, le produit aide à tenir face à la précarité et au trauma de l'exil ; certains l'appellent leur « médicament »."
+   "res": "Ethnographie menée de 2019 à 2025 autour de la place du Pont, à Lyon. Pour de jeunes Algériens souvent sans papiers, le produit aide à tenir face à la précarité et au trauma de l'exil ; certains l'appellent leur « médicament ».",
+   "thumb": "assets/img/extraits/n2-12.webp",
+   "tpage": 2
   },
   {
    "t": "La santé mentale des jeunes exilés suivis au Comede, 2015-2025",
@@ -573,7 +605,9 @@ window.GELULES = {
    "pl": [
     "france"
    ],
-   "res": "Dossiers de 5 000 jeunes exilés reçus au Comede : 32 % présentent un trouble psychique et 19 % un syndrome post-traumatique, liés aux violences passées, au défaut de logement et à l'isolement."
+   "res": "Dossiers de 5 000 jeunes exilés reçus au Comede : 32 % présentent un trouble psychique et 19 % un syndrome post-traumatique, liés aux violences passées, au défaut de logement et à l'isolement.",
+   "thumb": "assets/img/extraits/n2-13.webp",
+   "tpage": 2
   },
   {
    "t": "Prégabaline 4e médicament le plus cité sur les ordonnances suspectes en 2025 (OSIAP)",
@@ -588,7 +622,9 @@ window.GELULES = {
    "pl": [
     "france"
    ],
-   "res": "Enquête nationale sur les ordonnances suspectes repérées en pharmacie : en 2025, la prégabaline arrive au 4e rang des médicaments cités, après le tramadol, le paracétamol et la codéine."
+   "res": "Enquête nationale sur les ordonnances suspectes repérées en pharmacie : en 2025, la prégabaline arrive au 4e rang des médicaments cités, après le tramadol, le paracétamol et la codéine.",
+   "thumb": "assets/img/extraits/n2-14.webp",
+   "tpage": 2
   },
   {
    "t": "Prégabaline mentionnée dans 581 décès par intoxication en 2025",
@@ -605,7 +641,9 @@ window.GELULES = {
    "pl": [
     "uk"
    ],
-   "res": "Angleterre et pays de Galles : la prégabaline est mentionnée sur 581 certificats de décès par intoxication en 2025, six fois plus qu'en 2015, presque toujours avec d'autres produits."
+   "res": "Angleterre et pays de Galles : la prégabaline est mentionnée sur 581 certificats de décès par intoxication en 2025, six fois plus qu'en 2015, presque toujours avec d'autres produits.",
+   "thumb": "assets/img/extraits/n2-15.webp",
+   "tpage": 2
   },
   {
    "t": "Produits médicaux de contrebande en Afrique centrale",
@@ -622,7 +660,9 @@ window.GELULES = {
    "pl": [
     "afc"
    ],
-   "res": "Rapport de l'ONU sur le marché du médicament de rue en Afrique centrale. Au Tchad, les saisies de prégabaline passent de 50 kg en 2020 à 7 tonnes en 2024, sur une route Libye-Tchad-Soudan."
+   "res": "Rapport de l'ONU sur le marché du médicament de rue en Afrique centrale. Au Tchad, les saisies de prégabaline passent de 50 kg en 2020 à 7 tonnes en 2024, sur une route Libye-Tchad-Soudan.",
+   "thumb": "assets/img/extraits/n2-16.webp",
+   "tpage": 2
   },
   {
    "t": "Saisies en Tunisie et en Algérie (7 saisies)",
@@ -640,7 +680,9 @@ window.GELULES = {
     "tun",
     "alg"
    ],
-   "res": "Sept saisies en Tunisie et en Algérie entre fin octobre et mi-novembre, dont 2,4 millions de gélules à Boumerdès et Tipaza."
+   "res": "Sept saisies en Tunisie et en Algérie entre fin octobre et mi-novembre, dont 2,4 millions de gélules à Boumerdès et Tipaza.",
+   "thumb": "assets/img/extraits/n2-17.webp",
+   "tpage": 3
   },
   {
    "t": "Tunisie : « Jeunesse otage du Lyrica »",
@@ -657,7 +699,9 @@ window.GELULES = {
    "pl": [
     "tun"
    ],
-   "res": "Enquête de Nawaat auprès d'Ahmed, la vingtaine, qui prend du Lyrica 300 mg chaque jour. Le comprimé se vend 5 à 8 dinars ; les soins sont rares et des sevrages se font à domicile sans suivi."
+   "res": "Enquête de Nawaat auprès d'Ahmed, la vingtaine, qui prend du Lyrica 300 mg chaque jour. Le comprimé se vend 5 à 8 dinars ; les soins sont rares et des sevrages se font à domicile sans suivi.",
+   "thumb": "assets/img/extraits/n2-18.webp",
+   "tpage": 3
   },
   {
    "t": "Yémen : le « bajbaj », du médicament à un marché de millions de gélules",
@@ -675,7 +719,9 @@ window.GELULES = {
    "pl": [
     "yem"
    ],
-   "res": "Au Yémen, usage de prégabaline 300 mg chez des jeunes de 16 à 32 ans, femmes comprises, souvent avec de la méthamphétamine. Le pays serait lieu de vente et de passage vers l'Arabie saoudite."
+   "res": "Au Yémen, usage de prégabaline 300 mg chez des jeunes de 16 à 32 ans, femmes comprises, souvent avec de la méthamphétamine. Le pays serait lieu de vente et de passage vers l'Arabie saoudite.",
+   "thumb": "assets/img/extraits/n2-19.webp",
+   "tpage": 3
   },
   {
    "t": "Kano : 3,18 millions de gélules saisies dans un appartement",
@@ -692,7 +738,9 @@ window.GELULES = {
    "pl": [
     "nga"
    ],
-   "res": "À Kano (Nigeria), 3,18 millions de gélules saisies dans un appartement ; la prégabaline apparaîtrait dans huit opérations antidrogue sur dix."
+   "res": "À Kano (Nigeria), 3,18 millions de gélules saisies dans un appartement ; la prégabaline apparaîtrait dans huit opérations antidrogue sur dix.",
+   "thumb": "assets/img/extraits/n2-20.webp",
+   "tpage": 3
   },
   {
    "t": "Profil des personnes migrantes ayant un usage pirate de prégabaline",
@@ -710,7 +758,9 @@ window.GELULES = {
    "pl": [
     "france"
    ],
-   "res": "Revue sur les personnes exilées en Europe francophone. Deux profils : de jeunes hommes venus du Maghreb, qui consomment pour l'euphorie ou face au trauma, et des hommes plus âgés venus d'Europe de l'Est, qui l'associent aux opioïdes."
+   "res": "Revue sur les personnes exilées en Europe francophone. Deux profils : de jeunes hommes venus du Maghreb, qui consomment pour l'euphorie ou face au trauma, et des hommes plus âgés venus d'Europe de l'Est, qui l'associent aux opioïdes.",
+   "thumb": "assets/img/extraits/n3-21.webp",
+   "tpage": 1
   },
   {
    "t": "Prégabaline détectée chez des personnes en probation (LC-MS/MS)",
@@ -727,7 +777,9 @@ window.GELULES = {
    "pl": [
     "tur"
    ],
-   "res": "874 analyses d'urine de personnes en probation en Turquie : la prégabaline est retrouvée dans 12,5 % des cas, alors qu'aucune n'avait d'ordonnance et que deux seulement avaient déclaré en prendre."
+   "res": "874 analyses d'urine de personnes en probation en Turquie : la prégabaline est retrouvée dans 12,5 % des cas, alors qu'aucune n'avait d'ordonnance et que deux seulement avaient déclaré en prendre.",
+   "thumb": "assets/img/extraits/n3-22.webp",
+   "tpage": 2
   },
   {
    "t": "Être mineur non accompagné sans protection à Paris",
@@ -744,7 +796,9 @@ window.GELULES = {
    "pl": [
     "paris"
    ],
-   "res": "Entretiens avec des mineurs non accompagnés dont la minorité n'est pas reconnue, à Paris, et des personnes qui travaillent avec eux. Les barrières institutionnelles les laissent dans une précarité qui dégrade leur santé."
+   "res": "Entretiens avec des mineurs non accompagnés dont la minorité n'est pas reconnue, à Paris, et des personnes qui travaillent avec eux. Les barrières institutionnelles les laissent dans une précarité qui dégrade leur santé.",
+   "thumb": "assets/img/extraits/n3-23.webp",
+   "tpage": 2
   },
   {
    "t": "Usage pirate de médicaments et surdoses dans une communauté en ligne chinoise",
@@ -762,7 +816,9 @@ window.GELULES = {
    "pl": [
     "chine"
    ],
-   "res": "Analyse de 160 récits d'un forum chinois : la prégabaline est le troisième produit cité. Des usagers expérimentés y partagent des pratiques de réduction des risques."
+   "res": "Analyse de 160 récits d'un forum chinois : la prégabaline est le troisième produit cité. Des usagers expérimentés y partagent des pratiques de réduction des risques.",
+   "thumb": "assets/img/extraits/n3-24.webp",
+   "tpage": 3
   },
   {
    "t": "The Business of War : marchés illicites et conflit au Sahel central",
@@ -779,7 +835,9 @@ window.GELULES = {
    "pl": [
     "sahel"
    ],
-   "res": "Rapport sur les économies du conflit au Mali, au Burkina Faso et au Niger. Le marché du médicament de rue, longtemps dominé par le tramadol, se diversifie et la prégabaline tient une place importante chez les jeunes."
+   "res": "Rapport sur les économies du conflit au Mali, au Burkina Faso et au Niger. Le marché du médicament de rue, longtemps dominé par le tramadol, se diversifie et la prégabaline tient une place importante chez les jeunes.",
+   "thumb": "assets/img/extraits/n3-25.webp",
+   "tpage": 3
   },
   {
    "t": "Usage pirate des gabapentinoïdes dans le monde arabe : revue",
@@ -796,7 +854,9 @@ window.GELULES = {
    "pl": [
     "arabe"
    ],
-   "res": "Revue des études publiées au Moyen-Orient : l'usage pirate est surtout décrit chez des hommes, des personnes ayant un trouble lié aux opioïdes ou des troubles psychiques. L'accès sans ordonnance en pharmacie revient souvent."
+   "res": "Revue des études publiées au Moyen-Orient : l'usage pirate est surtout décrit chez des hommes, des personnes ayant un trouble lié aux opioïdes ou des troubles psychiques. L'accès sans ordonnance en pharmacie revient souvent.",
+   "thumb": "assets/img/extraits/n3-26.webp",
+   "tpage": 2
   },
   {
    "t": "Lyrica : comment un médicament est devenu une drogue très prisée au Maghreb ?",
@@ -811,7 +871,9 @@ window.GELULES = {
    "pl": [
     "maghreb"
    ],
-   "res": "Article de synthèse appuyé sur l'enquête de Nawaat et les chiffres officiels. Il signale des groupes d'entraide en ligne pour arrêter le Lyrica."
+   "res": "Article de synthèse appuyé sur l'enquête de Nawaat et les chiffres officiels. Il signale des groupes d'entraide en ligne pour arrêter le Lyrica.",
+   "thumb": "assets/img/extraits/n3-27.webp",
+   "tpage": 3
   },
   {
    "t": "Saisies en Tunisie, Algérie, Libye et au pays de Galles",
@@ -831,7 +893,9 @@ window.GELULES = {
     "lib",
     "uk"
    ],
-   "res": "Saisies de fin novembre à mi-décembre : plus d'un million de comprimés à In Salah et 2 millions à In Amenas (Algérie), 105 000 dans le Fezzan (Libye), et une alerte surdose à Conwy (pays de Galles)."
+   "res": "Saisies de fin novembre à mi-décembre : plus d'un million de comprimés à In Salah et 2 millions à In Amenas (Algérie), 105 000 dans le Fezzan (Libye), et une alerte surdose à Conwy (pays de Galles).",
+   "thumb": "assets/img/extraits/n3-28.webp",
+   "tpage": 3
   },
   {
    "t": "Recherche de médicaments et usage pirate de prégabaline et de bupropion en prison",
@@ -848,7 +912,9 @@ window.GELULES = {
    "pl": [
     "zag"
    ],
-   "res": "Dossiers psychiatriques de 2 096 adultes suivis à la prison de Zagreb : 10,2 % réclament de la prégabaline avec insistance et 5,1 % déclarent un usage pirate, fortement associé au trouble lié aux opioïdes."
+   "res": "Dossiers psychiatriques de 2 096 adultes suivis à la prison de Zagreb : 10,2 % réclament de la prégabaline avec insistance et 5,1 % déclarent un usage pirate, fortement associé au trouble lié aux opioïdes.",
+   "thumb": "assets/img/extraits/n3-29.webp",
+   "tpage": 2
   },
   {
    "t": "Gabapentinoïdes dans les décès par intoxication en Norvège, 2005-2021",
@@ -865,7 +931,9 @@ window.GELULES = {
    "pl": [
     "nor"
    ],
-   "res": "Norvège, 5 075 décès par intoxication : la prégabaline passe de 0,7 % des décès en 2006 à 18 % en 2021, le plus souvent avec des opioïdes. Près de la moitié de ces personnes n'avaient pas de délivrance récente."
+   "res": "Norvège, 5 075 décès par intoxication : la prégabaline passe de 0,7 % des décès en 2006 à 18 % en 2021, le plus souvent avec des opioïdes. Près de la moitié de ces personnes n'avaient pas de délivrance récente.",
+   "thumb": "assets/img/extraits/n3-30.webp",
+   "tpage": 2
   },
   {
    "t": "Urines en addictologie à Şanlıurfa : prégabaline chez 12,1 % des patients",
@@ -882,7 +950,9 @@ window.GELULES = {
    "pl": [
     "sanl"
    ],
-   "res": "Dans un service d'addictologie de Şanlıurfa, la prégabaline est retrouvée dans les urines de 12,1 % des 1 513 personnes testées en 2025, juste après les amphétamines."
+   "res": "Dans un service d'addictologie de Şanlıurfa, la prégabaline est retrouvée dans les urines de 12,1 % des 1 513 personnes testées en 2025, juste après les amphétamines.",
+   "thumb": "assets/img/extraits/n3-31.webp",
+   "tpage": 2
   },
   {
    "t": "À la une · Mortalité liée aux drogues au Royaume-Uni : tendances et substances en cause",
@@ -899,7 +969,9 @@ window.GELULES = {
    "pl": [
     "uk"
    ],
-   "res": "Décès liés aux drogues dans les quatre nations du Royaume-Uni depuis 2000. En Irlande du Nord, la prégabaline passe de 1 % à 40 % des décès liés aux drogues (et non de l'ensemble des décès) et devient en 2023 la première substance nommée."
+   "res": "Décès liés aux drogues dans les quatre nations du Royaume-Uni depuis 2000. En Irlande du Nord, la prégabaline passe de 1 % à 40 % des décès liés aux drogues (et non de l'ensemble des décès) et devient en 2023 la première substance nommée.",
+   "thumb": "assets/img/extraits/n3-32.webp",
+   "tpage": 1
   },
   {
    "t": "« C'était mon meilleur ami » : usage pirate de médicaments en addictologie",
@@ -917,7 +989,9 @@ window.GELULES = {
    "pl": [
     "uk"
    ],
-   "res": "Entretiens avec 24 adultes suivis en addictologie en Angleterre. Les personnes passent des sources légales aux sources illégales ; l'automédication de la douleur, du trauma ou de l'anxiété glisse vers la dépendance, et la peur du sevrage entretient la consommation."
+   "res": "Entretiens avec 24 adultes suivis en addictologie en Angleterre. Les personnes passent des sources légales aux sources illégales ; l'automédication de la douleur, du trauma ou de l'anxiété glisse vers la dépendance, et la peur du sevrage entretient la consommation.",
+   "thumb": "assets/img/extraits/n3-33.webp",
+   "tpage": 2
   }
  ]
 };

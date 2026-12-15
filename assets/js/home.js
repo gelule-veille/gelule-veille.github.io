@@ -19,7 +19,29 @@
   var S = { q: '', theme: null, open: null, mode: 'choice', page: 0, zoom: false, mz: 1, mx: 0, my: 0, place: null, pi: 0, kf: 'all' };
 
   document.querySelectorAll('[data-total]').forEach(function (el) { el.textContent = DATA.length; });
-  $('#qb').placeholder = 'Chercher dans les ' + DATA.length + ' lectures';
+  function setPh() { $('#qb').placeholder = window.matchMedia('(max-width: 720px)').matches ? 'Chercher une lecture' : 'Chercher dans les ' + DATA.length + ' lectures'; }
+  setPh(); window.matchMedia('(max-width: 720px)').addEventListener('change', setPh);
+
+  /* Prochain numéro : le 16 du mois qui suit le dernier numéro paru. */
+  (function () {
+    var M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    var last = ISSUES.reduce(function (a, b) { return b.n > a.n ? b : a; });
+    var mi = M.indexOf(last.mois.split(' ')[0]);
+    if (mi < 0) return;
+    var el = document.getElementById('nextIssue');
+    if (el) el.textContent = 'Le n°' + (last.n + 1) + ' arrive le 16 ' + M[(mi + 1) % 12];
+  })();
+
+  /* ---------- Les sections apparaissent quand on les atteint ---------- */
+  (function () {
+    var secs = document.querySelectorAll('main > section.rise');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    secs.forEach(function (s) { io.observe(s); });
+  })();
 
   /* ---------- Recherche ---------- */
   function words() { return norm(S.q).split(/\s+/).filter(function (w) { return w.length > 1; }); }
@@ -76,9 +98,15 @@
   /* ---------- Étagère et fenêtre d'un numéro ---------- */
   $('#shelf').innerHTML = ISSUES.map(function (it) {
     return '<div class="item"><button type="button" class="cover" data-open="' + it.n + '" aria-haspopup="dialog" aria-label="N°' + it.n + ', ' + esc(it.mois) + ' : feuilleter ou télécharger"><img src="' + esc(it.cover) + '" alt="" width="910" height="1287" loading="lazy"><span class="peek" aria-hidden="true">Feuilleter ou télécharger</span>' + (it.isNew ? '<span class="badge">Nouveau</span>' : '') + '</button>' +
-      '<div class="cap"><h2>N°' + it.n + ', ' + esc(it.mois) + '</h2><p>' + esc(it.blurb) + '</p></div></div>';
+      '<div class="cap"><h2>N°' + it.n + ', ' + esc(it.mois) + '</h2><p>' + esc(it.blurb) + '</p>' +
+      '<div class="shelf-act"><a class="press sdl" href="' + esc(it.pdf) + '" download="' + esc(it.pdfName) + '">' + ICON_DL + 'Télécharger <span class="sz">(PDF, ' + esc(it.size) + ')</span></a>' +
+      '<button type="button" class="press sfl" data-open="' + it.n + '" data-mode="flip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg>Feuilleter</button></div></div></div>';
   }).join('');
-  $('#shelf').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (!b) return; S.open = +b.dataset.open; S.mode = 'choice'; S.page = 0; S.zoom = false; renderModal(); });
+  $('#vids').innerHTML = ISSUES.filter(function (i) { return i.video; }).map(function (i) {
+    return '<figure class="vid" style="margin: 0"><video controls preload="none" playsinline poster="' + esc(i.videoPoster) + '" data-vid="' + i.n + '"><source src="' + esc(i.video) + '" type="video/mp4">Votre navigateur ne lit pas cette vidéo : <a href="' + esc(i.video) + '">la télécharger</a>.</video><p>N°' + i.n + ', ' + esc(i.mois) + ' <span>· ' + esc(i.videoDur) + '</span></p></figure>';
+  }).join('');
+  document.querySelectorAll('#vids video').forEach(function (v) { v.addEventListener('play', function () { track('video/jt-n' + v.dataset.vid, 'Vidéo : JT du n°' + v.dataset.vid); }, { once: true }); });
+  $('#shelf').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (!b) return; S.open = +b.dataset.open; S.mode = b.dataset.mode || 'choice'; S.page = 0; S.zoom = false; renderModal(); });
 
   var lastFocus = null;
   function renderModal() {
@@ -87,7 +115,7 @@
     var cur = issueBy[S.open];
     var items = DATA.filter(function (r) { return r.n === cur.n; });
     var head = '<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px">' +
-      (S.mode === 'flip' ? '<button type="button" class="press round" data-back aria-label="Retour">' + ICON_L + '</button>' : '') +
+      (S.mode !== 'choice' ? '<button type="button" class="press round" data-back aria-label="Retour">' + ICON_L + '</button>' : '') +
       '<h2 style="margin: 0; margin-right: auto; font-size: 22px; font-weight: 800; line-height: 1.2">N°' + cur.n + ', ' + esc(cur.mois) + '</h2>' +
       '<button type="button" class="press round" data-close aria-label="Fermer">' + ICON_X + '</button></div>';
     var dl = '<a class="press big dl" href="' + esc(cur.pdf) + '" download="' + esc(cur.pdfName) + '" style="background: var(--coral); color: #ffffff; text-decoration: none"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Télécharger<small>PDF, ' + esc(cur.size) + '</small></span></a>';
@@ -96,9 +124,12 @@
       body = '<div class="choice"><img class="mini" src="' + esc(cur.cover) + '" alt="Couverture du n°' + cur.n + '" style="width: 100%; height: auto; border-radius: 6px; box-shadow: 0 18px 32px -16px rgba(31,51,80,0.55)">' +
         '<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><p style="margin: 0 0 6px; font-size: 18px; line-height: 1.5; color: var(--ink-2)">' + esc(cur.blurb) + '</p>' +
         '<button type="button" class="press big" data-flip style="background: var(--ink); color: #ffffff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg><span>Feuilleter en ligne<small>' + cur.pages + ' pages, sans rien télécharger</small></span></button>' + dl +
+        (cur.video ? '<button type="button" class="press big" data-video style="background: var(--panel); color: var(--ink); border: 1.5px solid var(--line)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg><span>Regarder le JT de la gélule<small>' + esc(cur.videoDur) + ' en vidéo</small></span></button>' : '') +
         '<h3 style="margin: 14px 0 2px; font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2)">Au sommaire · ' + items.length + ' lectures</h3><div style="display: flex; flex-direction: column">' +
         items.map(function (r, i) { return '<a href="' + esc(r.href) + '" target="_blank" rel="noopener" class="res" style="display: block; padding: 10px 8px; border-radius: 8px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; animation-delay: ' + delay(i) + '"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">' + esc(r.sec) + '</span><span style="display: block; font-weight: 600; font-size: 16px; line-height: 1.4">' + esc(r.t) + '</span></a>'; }).join('') +
         '</div></div></div>';
+    } else if (S.mode === 'video') {
+      body = '<video controls autoplay playsinline poster="' + esc(cur.videoPoster) + '" style="display: block; width: min(100%, calc((100vh - 200px) * 0.8)); aspect-ratio: 1080/1350; height: auto; margin: 0 auto; border-radius: 12px; background: #1d2340"><source src="' + esc(cur.video) + '" type="video/mp4"></video>';
     } else {
       var n = cur.pageSrc.length;
       body = '<div style="display: flex; flex-direction: column; gap: 16px"><button type="button" class="stage' + (S.zoom ? ' is-zoom' : '') + '" data-zoompage aria-label="' + (S.zoom ? 'Réduire la page' : 'Agrandir la page') + '">' +
@@ -117,6 +148,7 @@
     var t = e.target;
     if (t === e.currentTarget || t.closest('[data-close]')) { S.open = null; renderModal(); return; }
     if (t.closest('[data-flip]')) { S.mode = 'flip'; S.page = 0; S.zoom = false; renderModal(); return; }
+    if (t.closest('[data-video]')) { S.mode = 'video'; renderModal(); track('video/jt-n' + S.open, 'Vidéo : JT du n°' + S.open); return; }
     if (t.closest('[data-back]')) { S.mode = 'choice'; renderModal(); return; }
     if (t.closest('[data-zoompage]')) { S.zoom = !S.zoom; renderModal(); return; }
     var p = t.closest('[data-page]'); if (p) { flip(+p.dataset.page); return; }
@@ -145,9 +177,12 @@
   $('#mapCount').textContent = DATA.length + ' lectures dans ' + ids.length + ' lieux';
   var unpl = DATA.filter(function (r) { return !r.pl.length; }).length;
   $('#unplaced').innerHTML = unpl ? unpl + (unpl > 1 ? ' lectures portent' : ' lecture porte') + ' sur plusieurs pays sans lieu précis : retrouvez-les dans le <a href="lectures.html">tableau</a>.' : '';
-  $('#pts').innerHTML = ids.map(function (id, i) {
+  var cluSig = '';
+  var lastN = Math.max.apply(null, ISSUES.map(function (i) { return i.n; }));
+  var fresh = {}; DATA.forEach(function (r) { if (r.n === lastN) r.pl.forEach(function (p) { fresh[p] = true; }); });
+  $('#pts').innerHTML = '<div id="clu"></div>' + ids.map(function (id, i) {
     var P = PLACES[id], c = counts[id], d = Math.round(12 + 7 * Math.sqrt(c));
-    return '<button type="button" class="pt new' + (P.kind === 'r' ? ' r' : '') + '" data-place="' + id + '" style="left: ' + P.x + '%; top: ' + P.y + '%; width: ' + d + 'px; height: ' + d + 'px; margin-left: ' + (-d / 2) + 'px; margin-top: ' + (-d / 2) + 'px" aria-label="' + esc(P.label + ' : ' + plural(c)) + '"><span class="dot" style="animation-delay: ' + (i * 45) + 'ms"></span><span class="tip">' + esc(P.label + ' · ' + c) + '</span></button>';
+    return '<button type="button" class="pt new' + (P.kind === 'r' ? ' r' : '') + (fresh[id] ? ' fresh' : '') + '" data-place="' + id + '" style="left: ' + P.x + '%; top: ' + P.y + '%; width: ' + d + 'px; height: ' + d + 'px; margin-left: ' + (-d / 2) + 'px; margin-top: ' + (-d / 2) + 'px" aria-label="' + esc(P.label + ' : ' + plural(c)) + '"><span class="dot" style="animation-delay: ' + (i * 45) + 'ms"></span><span class="tip">' + esc(P.label + ' · ' + c) + '</span></button>';
   }).join('');
   $('#places').innerHTML = ids.map(function (id) {
     return '<button type="button" class="chip" data-place="' + id + '" style="display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 10px 8px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 600 15px/1.2 Manrope, sans-serif">' + esc(PLACES[id].label) + '<span class="cnt" style="font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: var(--ground); color: var(--ink-2)">' + counts[id] + '</span></button>';
@@ -159,6 +194,37 @@
     vp.classList.toggle('is-zoomed', S.mz > 1);
     var inv = 'scale(' + (1 / S.mz).toFixed(3) + ')';
     document.querySelectorAll('#pts .pt').forEach(function (b) { b.style.transform = inv; b.classList.toggle('is-sel', b.dataset.place === S.place); });
+    /* Regroupe les points qui se chevauchent à l'écran ; un clic sur le groupe zoome dessus. */
+    var W = vp.clientWidth, H = vp.clientHeight, k = kx();
+    var size = function (c) { return 12 + 7 * Math.sqrt(c); };
+    var gs = ids.filter(function (id) { return id !== S.place; }).map(function (id) {
+      var P = PLACES[id]; return { ids: [id], c: counts[id], x: S.mx / 100 * W + P.x / 100 * W * k * S.mz, y: S.my / 100 * H + P.y / 100 * H * S.mz };
+    });
+    for (var merged = true; merged;) {
+      merged = false;
+      for (var i1 = 0; i1 < gs.length && !merged; i1++) for (var i2 = i1 + 1; i2 < gs.length; i2++) {
+        var A = gs[i1], B = gs[i2], ra = (size(A.c) + (A.ids.length > 1 ? 4 : 0)) / 2, rb = (size(B.c) + (B.ids.length > 1 ? 4 : 0)) / 2;
+        if (Math.hypot(A.x - B.x, A.y - B.y) < ra + rb + 3) {
+          var c = A.c + B.c;
+          gs[i1] = { ids: A.ids.concat(B.ids), c: c, x: (A.x * A.c + B.x * B.c) / c, y: (A.y * A.c + B.y * B.c) / c };
+          gs.splice(i2, 1); merged = true; break;
+        }
+      }
+    }
+    var groups = gs.filter(function (g) { return g.ids.length > 1; }).map(function (g) { return g.ids; });
+    var hidden = {}; groups.forEach(function (g) { g.forEach(function (id) { hidden[id] = true; }); });
+    document.querySelectorAll('#pts .pt[data-place]').forEach(function (b) { b.classList.toggle('in-clu', !!hidden[b.dataset.place]); });
+    var sig = groups.map(function (g) { return g.join('+'); }).join('|') + '@' + S.mz.toFixed(3);
+    if (sig !== cluSig) {
+      cluSig = sig;
+      $('#clu').innerHTML = groups.map(function (g) {
+        var tot = 0, x = 0, y = 0;
+        g.forEach(function (id) { tot += counts[id]; x += PLACES[id].x * counts[id]; y += PLACES[id].y * counts[id]; });
+        x /= tot; y /= tot;
+        var d = Math.round(size(tot) + 4), names = g.map(function (id) { return PLACES[id].label; });
+        return '<button type="button" class="pt clu' + (g.some(function (id) { return fresh[id]; }) ? ' fresh' : '') + '" data-clu="' + x.toFixed(2) + ',' + y.toFixed(2) + '" style="left: ' + x.toFixed(2) + '%; top: ' + y.toFixed(2) + '%; width: ' + d + 'px; height: ' + d + 'px; margin-left: ' + (-d / 2) + 'px; margin-top: ' + (-d / 2) + 'px; transform: ' + inv + '" aria-label="' + esc(names.join(', ') + ' : ' + plural(tot) + '. Zoomer') + '"><span class="dot">' + tot + '</span><span class="tip">' + esc((names.length > 3 ? names.slice(0, 3).join(', ') + '…' : names.join(', ')) + ' · zoomer') + '</span></button>';
+      }).join('');
+    }
     document.querySelectorAll('#places .chip').forEach(function (b) { var on = b.dataset.place === S.place; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
     var pop = $('#mpop');
     if (!S.place) { pop.hidden = true; return; }
@@ -169,7 +235,8 @@
     pop.style.left = sx < 55 ? pos(sx) : 'auto'; pop.style.right = sx < 55 ? 'auto' : pos(100 - sx); pop.style.top = '12px';
     pop.setAttribute('aria-label', P.label);
     pop.innerHTML = '<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px"><p style="margin: 0; margin-right: auto; font-weight: 800; font-size: 16px">' + esc(P.label) + ' <span style="font-weight: 600; color: var(--ink-2)">· ' + plural(items.length) + '</span></p><button type="button" class="press mclose" data-unpick aria-label="Fermer">' + ICON_X + '</button></div>' +
-      '<div class="mcard"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">n°' + r.n + ' · ' + esc(r.sec) + '</span>' +
+      '<div class="mcard">' + (r.thumb ? '<button type="button" class="mthumb" data-gopage="' + r.n + ',' + r.tpage + '" aria-label="Voir ce passage dans le n°' + r.n + ', page ' + r.tpage + '"><img src="' + esc(r.thumb) + '" alt=""><span class="mthumb-l">Dans le n°' + r.n + ', p. ' + r.tpage + ' · feuilleter</span></button>' : '') +
+      '<span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">n°' + r.n + ' · ' + esc(r.sec) + '</span>' +
       '<h4 style="margin: 4px 0 4px; font-size: 18px; line-height: 1.3; font-weight: 800">' + esc(r.t) + '</h4>' +
       '<p style="margin: 0 0 10px; font-size: 13px; color: var(--ink-2)">' + esc(r.src) + ' · ' + esc(r.d) + '</p>' +
       '<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.5">' + esc(r.res) + '</p>' +
@@ -199,6 +266,24 @@
   }
   vp.addEventListener('pointerup', function () { endDrag(true); });
   vp.addEventListener('pointercancel', function () { endDrag(false); });
+  /* Molette (et pincement au pavé tactile) : zoom autour du pointeur. Aux limites, on laisse la page défiler. */
+  var wheelRaf = null, wheelAcc = 0, wheelPt = null;
+  vp.addEventListener('wheel', function (e) {
+    if (e.target.closest('.mpop')) return;
+    var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    if ((dy > 0 && S.mz <= 1.001) || (dy < 0 && S.mz >= 5.999)) return;
+    e.preventDefault();
+    var r = vp.getBoundingClientRect();
+    wheelPt = [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100];
+    wheelAcc += dy;
+    if (!wheelRaf) wheelRaf = requestAnimationFrame(function () {
+      var z = S.mz * Math.exp(-wheelAcc * (e.ctrlKey ? 0.01 : 0.0012));
+      wheelAcc = 0; wheelRaf = null;
+      vp.classList.add('is-drag');
+      zoomAt(wheelPt[0], wheelPt[1], z);
+      clearTimeout(vp._wt); vp._wt = setTimeout(function () { vp.classList.remove('is-drag'); }, 150);
+    });
+  }, { passive: false });
   vp.addEventListener('dblclick', function (e) {
     if (e.target.closest('button') || e.target.closest('.mpop')) return;
     var r = vp.getBoundingClientRect();
@@ -207,7 +292,11 @@
   vp.addEventListener('click', function (e) {
     var z = e.target.closest('[data-zoom]');
     if (z) { if (z.dataset.zoom === 'in') zoomAt(50, 50, S.mz * 1.6); else if (z.dataset.zoom === 'out') zoomAt(50, 50, S.mz / 1.6); else { S.place = null; resetView(); renderMap(); } return; }
+    var cl = e.target.closest('[data-clu]');
+    if (cl) { var q = cl.dataset.clu.split(','), k = kx(); zoomAt(S.mx + (+q[0]) * S.mz * k, S.my + (+q[1]) * S.mz, Math.min(6, S.mz * 2.6)); track('carte/groupe', 'Carte : zoom sur un groupe'); return; }
     var p = e.target.closest('#pts [data-place]'); if (p) { focusPlace(p.dataset.place); return; }
+    var gp = e.target.closest('[data-gopage]');
+    if (gp) { var q = gp.dataset.gopage.split(','); S.open = +q[0]; S.mode = 'flip'; S.page = +q[1] - 1; S.zoom = false; track('carte/extrait-n' + q[0], 'Carte : extrait du n°' + q[0]); renderModal(); return; }
     if (e.target.closest('[data-unpick]')) { S.place = null; renderMap(); return; }
     var l = e.target.closest('[data-lect]'); if (l) { S.pi = Math.max(0, S.pi + +l.dataset.lect); renderMap(); }
   });
@@ -258,6 +347,18 @@
     f.querySelector('button[type="submit"]').disabled = false;
     $('#email').value = '';
     $('#subMsg').textContent = "C'est noté ! Vous recevrez le n°4 le 16 janvier. Si un mail de confirmation arrive, cliquez sur son lien (et pensez à regarder dans les indésirables).";
+  });
+
+  /* ---------- Confirmation visuelle après un téléchargement ---------- */
+  var CHECK = '<svg class="chk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[download].press');
+    if (!a || a.classList.contains('is-done')) return;
+    var keep = a.innerHTML, w = a.offsetWidth;
+    a.style.minWidth = w + 'px';
+    a.classList.add('is-done');
+    a.innerHTML = CHECK + '<span>Téléchargé</span>';
+    setTimeout(function () { a.innerHTML = keep; a.classList.remove('is-done'); a.style.minWidth = ''; }, 2400);
   });
 
   /* ---------- Mesure d'audience (GoatCounter, sans cookies) : téléchargements et clics utiles ---------- */

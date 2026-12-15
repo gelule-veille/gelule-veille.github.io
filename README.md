@@ -10,13 +10,14 @@ Publié avec GitHub Pages depuis la branche `main`, à la racine.
 - `assets/js/data.js` : **toutes les données** (numéros, lectures, lieux de la carte, outils)
 - `numeros/` : PDF des numéros
 - `outils/` : plaquettes et grilles à télécharger (PDF et Word)
+- `videos/` : « Le JT de la gélule » (`GELULES-nXX-JT.mp4`, moins de 25 Mo), avec une image d'aperçu dans `assets/img/videos/`
 - `assets/img/pages/` : pages des numéros pour le feuilletage (`n<numéro>-<page>.webp`)
 
 ## Ajouter un numéro chaque mois
 
 1. Déposer le PDF dans `numeros/` et les images de ses pages dans `assets/img/pages/`.
 2. Dans `assets/js/data.js` :
-   - ajouter le numéro en tête de `ISSUES` (et passer `isNew` à `false` sur l'ancien) ;
+   - ajouter le numéro en tête de `ISSUES` (et passer `isNew` à `false` sur l'ancien), avec `video`, `videoPoster` et `videoDur` si un JT existe ;
    - ajouter ses lectures dans `DATA` (titre, source, date, pays, lien, résumé, thèmes `tags`, lieux `pl`) ;
    - ajouter dans `PLACES` les nouveaux lieux de la carte (coordonnées en % de la carte).
 3. Mettre à jour la date du prochain numéro dans `index.html` (« Le n°… arrive le … »).
