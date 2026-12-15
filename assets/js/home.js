@@ -270,17 +270,19 @@
   var mq = window.matchMedia('(max-width: 720px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HAS_D3 = !!(window.d3 && d3.geoOrthographic && window.topojson);
-  var proj = HAS_D3 ? d3.geoOrthographic().clipAngle(90).precision(0.5) : null;
+  var COARSE = window.matchMedia('(pointer: coarse)').matches;
+  var proj = HAS_D3 ? d3.geoOrthographic().clipAngle(90).precision(COARSE ? 1.2 : 0.5) : null;
   var gpath = HAS_D3 ? d3.geoPath(proj, ctx) : null;
   var grat = HAS_D3 ? d3.geoGraticule10() : null;
   var Gl = { rot: [-12, -28, 0], k: 1, land: null, borders: null, hi: false, spin: !reduce, idleT: null };
-  var W = 0, H = 0, DPR = 1, BASE = 1, STARS = [];
+  var W = 0, H = 0, DPR = 1, BASE = 1, STARS = [], starsDone = false, drawPend = false;
+  function requestDraw() { if (drawPend) return; drawPend = true; requestAnimationFrame(function () { drawPend = false; draw(); }); }
   var K_MIN = 0.45, K_MAX = 9;
   function rnd(seed) { return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
   function resize() {
-    DPR = Math.min(2, window.devicePixelRatio || 1); W = vp.clientWidth; H = vp.clientHeight;
+    DPR = Math.min(COARSE ? 1.5 : 2, window.devicePixelRatio || 1); W = vp.clientWidth; H = vp.clientHeight;
     cv.width = sc.width = Math.round(W * DPR); cv.height = sc.height = Math.round(H * DPR); cv.style.width = sc.style.width = W + 'px'; cv.style.height = sc.style.height = H + 'px';
-    BASE = Math.min(W, H) * 0.42;
+    BASE = Math.min(W, H) * 0.42; starsDone = false;
     var r = rnd(42), n = Math.round(W * H / 1800); STARS = [];
     for (var i = 0; i < n; i++) STARS.push([r() * W, r() * H, 0.3 + r() * 1.1, 0.25 + r() * 0.7, r() * 6.28]);
   }
@@ -322,12 +324,15 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     var t = performance.now() / 1000;
-    sctx.setTransform(DPR, 0, 0, DPR, 0, 0); sctx.clearRect(0, 0, W, H); sctx.fillStyle = '#ffffff';
-    for (var i = 0; i < STARS.length; i++) {
-      var s = STARS[i], a = (reduce || paused) ? s[3] : s[3] * (0.75 + 0.25 * Math.sin(t * 1.3 + s[4]));
-      sctx.globalAlpha = a; sctx.beginPath(); sctx.arc(s[0], s[1], s[2], 0, 6.283); sctx.fill();
+    var twinkle = !(reduce || paused || COARSE);
+    if (twinkle || !starsDone) {
+      sctx.setTransform(DPR, 0, 0, DPR, 0, 0); sctx.clearRect(0, 0, W, H); sctx.fillStyle = '#ffffff';
+      for (var i = 0; i < STARS.length; i++) {
+        var s = STARS[i], a = twinkle ? s[3] * (0.75 + 0.25 * Math.sin(t * 1.3 + s[4])) : s[3];
+        sctx.globalAlpha = a; sctx.beginPath(); sctx.arc(s[0], s[1], s[2], 0, 6.283); sctx.fill();
+      }
+      sctx.globalAlpha = 1; starsDone = !twinkle;
     }
-    sctx.globalAlpha = 1;
     if (!HAS_D3) return;
     var R = BASE * Gl.k;
     proj.translate([W / 2, H / 2]).scale(R).rotate(Gl.rot);
@@ -346,7 +351,7 @@
     shade.addColorStop(0, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(10,20,40,0.28)');
     ctx.beginPath(); gpath({ type: 'Sphere' }); ctx.fillStyle = shade; ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
-    if (Gl.k > 2.6 && !Gl.hi && !Gl.loadingHi) { Gl.loadingHi = true; loadWorld('assets/data/countries-50m.json', true); }
+    if (Gl.k > (COARSE ? 4 : 2.6) && !Gl.hi && !Gl.loadingHi) { Gl.loadingHi = true; loadWorld('assets/data/countries-50m.json', true); }
     placePoints();
   }
   function placePoints() {
@@ -496,7 +501,7 @@
     if (!drag.moved) { drag.moved = true; vp.classList.add('is-drag'); try { vp.setPointerCapture(e.pointerId); } catch (err) { } pauseSpin(); }
     var f = 0.28 / Gl.k;
     Gl.rot = [drag.rot[0] + dx * f, Math.max(-75, Math.min(75, drag.rot[1] - dy * f)), 0];
-    draw();
+    requestDraw();
   });
   function endPtr(e, click) {
     delete pts[e.pointerId];
@@ -508,40 +513,50 @@
   }
   vp.addEventListener('pointerup', function (e) { endPtr(e, true); });
   vp.addEventListener('pointercancel', function (e) { endPtr(e, false); });
-  /* Tactile : un doigt fait défiler la page, deux doigts tournent et zooment le globe */
-  var tg = null, hintT = null, oneStart = null;
-  var mid = function (t) { return [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2]; };
+  /* Tactile : un doigt fait tourner le globe, deux doigts zooment */
+  var tg = null, hintT = null, one = null;
+  if (COARSE || 'ontouchstart' in window) vp.style.touchAction = 'none';
   var dist = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
   var hintCount = 0;
   function hint() {
-    if (hintCount >= 2) return; hintCount++;
+    if (hintCount >= 1) return; hintCount++;
     var h = $('#ghint'); h.classList.add('on'); clearTimeout(hintT);
-    hintT = setTimeout(function () { h.classList.remove('on'); }, 1600);
+    hintT = setTimeout(function () { h.classList.remove('on'); }, 2200);
   }
+  function startOne(t) { one = { x: t.clientX, y: t.clientY, rot: Gl.rot.slice(), moved: false }; }
   vp.addEventListener('touchstart', function (e) {
     if (e.target.closest('.mpop')) return;
     if (e.touches.length === 2) {
-      e.preventDefault(); pauseSpin();
-      tg = { m: mid(e.touches), d: dist(e.touches), rot: Gl.rot.slice(), k: Gl.k };
+      one = null; pauseSpin();
+      tg = { d: dist(e.touches), k: Gl.k };
       vp.classList.add('is-drag');
-    } else if (e.touches.length === 1) oneStart = [e.touches[0].clientX, e.touches[0].clientY, false];
-  }, { passive: false });
+    } else if (e.touches.length === 1) startOne(e.touches[0]);
+  }, { passive: true });
   vp.addEventListener('touchmove', function (e) {
+    if (e.target.closest('.mpop')) return;
     if (tg && e.touches.length === 2) {
       e.preventDefault();
-      var m = mid(e.touches), f = 0.28 / Gl.k;
       Gl.k = Math.max(K_MIN, Math.min(K_MAX, tg.k * dist(e.touches) / tg.d));
-      Gl.rot = [tg.rot[0] + (m[0] - tg.m[0]) * f, Math.max(-75, Math.min(75, tg.rot[1] - (m[1] - tg.m[1]) * f)), 0];
-      lastAct = performance.now(); draw();
-    } else if (oneStart && e.touches.length === 1 && !oneStart[2]) {
-      var dx = Math.abs(e.touches[0].clientX - oneStart[0]), dy = Math.abs(e.touches[0].clientY - oneStart[1]);
-      if (dx > 24 && dx > dy) { oneStart[2] = true; hint(); }
+      lastAct = performance.now(); requestDraw();
+    } else if (one && e.touches.length === 1) {
+      e.preventDefault();
+      var t = e.touches[0], dx = t.clientX - one.x, dy = t.clientY - one.y;
+      if (!one.moved) {
+        if (Math.abs(dx) + Math.abs(dy) < 6) return;
+        one.moved = true; vp.classList.add('is-drag'); pauseSpin();
+        if (Math.abs(dy) > Math.abs(dx) * 1.5) hint();
+      }
+      var f = 0.28 / Gl.k;
+      Gl.rot = [one.rot[0] + dx * f, Math.max(-75, Math.min(75, one.rot[1] - dy * f)), 0];
+      lastAct = performance.now(); requestDraw();
     }
   }, { passive: false });
-  vp.addEventListener('touchend', function (e) {
-    if (e.touches.length < 2 && tg) { tg = null; vp.classList.remove('is-drag'); kick(); }
-    if (e.touches.length === 0) oneStart = null;
-  });
+  function endTouch(e) {
+    if (e.touches.length < 2 && tg) { tg = null; if (e.touches.length === 1) startOne(e.touches[0]); }
+    if (e.touches.length === 0) { one = null; vp.classList.remove('is-drag'); kick(); }
+  }
+  vp.addEventListener('touchend', endTouch);
+  vp.addEventListener('touchcancel', endTouch);
   vp.addEventListener('wheel', function (e) {
     if (e.target.closest('.mpop')) return;
     var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
@@ -646,8 +661,8 @@
       return '<article class="tool kit" style="animation-delay: ' + (i * 60) + 'ms"><div class="kthumb"><img src="' + esc(o.thumb) + '" alt="Aperçu : ' + esc(o.title) + '" loading="lazy"></div>' +
         '<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag aud">' + esc(o.audL) + '</span>' + o.langs.map(function (l) { return '<span class="tag lang">' + esc(l) + '</span>'; }).join('') + '</div>' +
         '<h3>' + esc(o.title) + '</h3><p>' + esc(o.desc) + '</p><p style="font-size: 14px"><b style="color: var(--ink)">Bus Paris Marseille</b> · ' + esc(o.pages) + '</p>' +
-        '<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px"><a class="dlb press" href="' + esc(o.pdf) + '" download="' + esc(o.pdfName) + '">' + ICON_DL + 'PDF · ' + esc(o.pdfSize) + '</a>' +
-        (o.docx ? '<a class="press docx" href="' + esc(o.docx) + '" download="' + esc(o.docxName) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>Word à compléter</a>' : '') + '</div></article>';
+        '<div class="kact"><a class="dlb press" href="' + esc(o.pdf) + '" download="' + esc(o.pdfName) + '">' + ICON_DL + 'PDF · ' + esc(o.pdfSize) + '</a>' +
+        (o.docx ? '<a class="press docx" href="' + esc(o.docx) + '" download="' + esc(o.docxName) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>Word<span class="wl">à compléter</span></a>' : '') + '</div></article>';
     }).join('') + '<article class="tool add"><h3>Votre équipe a fait un outil ?</h3><p>Affiche, plaquette, fiche, vidéo : envoyez-le-nous, on l\'ajoute ici avec le nom de votre équipe.</p><a class="press" data-track="contact/proposer-un-outil" href="mailto:gelule.veille@gmail.com?subject=' + encodeURIComponent('Proposer un outil pour G.E.L.U.L.E.S') + '&body=' + encodeURIComponent("Bonjour,\n\nNotre équipe propose cet outil (en pièce jointe) :\n- Titre :\n- Équipe et ville :\n- Public visé :\n- Langues :\n\nMerci !") + '" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700">Proposer un outil</a></article>';
   }
   $('#kitf').addEventListener('click', function (e) { var b = e.target.closest('[data-kf]'); if (b) { S.kf = b.dataset.kf; renderKit(); } });

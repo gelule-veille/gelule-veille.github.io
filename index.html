@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261215b">
 <script data-goatcounter="https://geluleveille.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -77,12 +77,12 @@
 
 <section id="carte" class="wrap rise" style="padding-top: 48px; padding-bottom: 24px; animation-delay: 260ms">
 <h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Le globe des lectures</h2>
-<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Toutes les lectures depuis le n°1, sur le globe. <span class="only-fine">Glissez pour le faire tourner, zoomez avec la molette ou avec + et −,</span><span class="only-coarse">Deux doigts pour le faire tourner et zoomer,</span> touchez un point pour lire le résumé.</p>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Toutes les lectures depuis le n°1, sur le globe. <span class="only-fine">Glissez pour le faire tourner, zoomez avec la molette ou avec + et −,</span><span class="only-coarse">Un doigt pour le faire tourner, deux doigts pour zoomer,</span> touchez un point pour lire le résumé.</p>
 <div class="mapvp" id="mapvp">
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="space" aria-hidden="true"></div>
-<canvas id="globe" role="img" aria-label="Globe terrestre avec les lieux des lectures"></canvas>
 <div id="rocket" aria-hidden="true"></div>
+<canvas id="globe" role="img" aria-label="Globe terrestre avec les lieux des lectures"></canvas>
 <div id="pts"></div>
 <div class="mctl">
 <button type="button" data-zoom="in" aria-label="Zoomer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
@@ -92,7 +92,7 @@
 </div>
 <div class="mpop" id="mpop" role="dialog" hidden></div>
 <div class="gload" id="gload" role="status">Chargement du globe…</div>
-<div class="ghint" id="ghint" aria-hidden="true">Utilisez deux doigts pour faire tourner le globe</div>
+<div class="ghint" id="ghint" aria-hidden="true">Pour faire défiler la page, touchez en dehors du globe</div>
 </div>
 <div class="mleg"><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: rgba(201,80,44,0.85); display: inline-block"></span>pays ou ville</span><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px dashed #c9502c; box-sizing: border-box; display: inline-block"></span>région</span><span class="leg-fresh"><i></i>dans le dernier numéro</span><span>taille = nombre de lectures</span></div>
 <p style="margin: 14px 0 8px; font-weight: 700"><span id="mapCount"></span> · ou choisissez un lieu :</p>
@@ -140,6 +140,6 @@
 <script src="assets/js/vendor/d3-geo.min.js"></script>
 <script src="assets/js/vendor/topojson-client.min.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/home.js"></script>
+<script src="assets/js/home.js?v=20261215b"></script>
 </body>
 </html>

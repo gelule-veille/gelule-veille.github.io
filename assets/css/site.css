@@ -330,3 +330,20 @@ p{text-wrap:pretty}
 .method summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease)}
 .method[open] summary::before{transform:rotate(45deg)}
 .method p{margin:4px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:16px;line-height:1.55;color:var(--ink)}
+
+/* ---------- Retouches mobile (15/12, soir) ---------- */
+/* Outils : PDF et Word côte à côte */
+.kact{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:720px){
+.tool.kit .kthumb{grid-row:1 / span 4}
+.tool.kit .kact{grid-column:1 / -1;flex-wrap:nowrap;margin-top:6px}
+.tool.kit .kact>a{flex:1 1 0;justify-content:center;white-space:nowrap}
+.kact .wl{margin-left:-4px}
+}
+@media (max-width:370px){.tool.kit .kact .wl{display:none}}
+/* Numéros : boutons alignés en bas de chaque carte */
+.item .cap{display:flex;flex-direction:column;flex:1 1 auto}
+.item .shelf-act{margin-top:auto;padding-top:12px}
+/* Globe tactile : un doigt tourne, deux doigts zooment ; la fiche reste défilable */
+@media (pointer:coarse){.mapvp{touch-action:none}.mpop{touch-action:pan-y;overscroll-behavior:contain}.rocket,.astro{filter:none}}
+.shelf-act .sdl{border:1.5px solid transparent}.shelf-act .sdl.sdl-old{border-color:var(--ink)}
