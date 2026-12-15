@@ -204,145 +204,193 @@ window.GELULES = {
    "label": "Afrique centrale",
    "kind": "r",
    "x": 55.62,
-   "y": 60.4
+   "y": 60.4,
+   "lon": 20,
+   "lat": 2
   },
   "alg": {
    "label": "Algérie",
    "kind": "p",
    "x": 50.81,
-   "y": 39.77
+   "y": 39.77,
+   "lon": 3,
+   "lat": 28
   },
   "arabe": {
    "label": "Monde arabe",
    "kind": "r",
    "x": 60.83,
-   "y": 39.77
+   "y": 39.77,
+   "lon": 40,
+   "lat": 28
   },
   "aus": {
    "label": "Australie",
    "kind": "p",
    "x": 86.57,
-   "y": 81.79
+   "y": 81.79,
+   "lon": 134,
+   "lat": -25
   },
   "bordeaux": {
    "label": "Bordeaux et Pau",
    "kind": "v",
    "x": 49.85,
-   "y": 26.44
+   "y": 26.44,
+   "lon": -0.58,
+   "lat": 44.84
   },
   "chine": {
    "label": "Chine",
    "kind": "p",
    "x": 77.53,
-   "y": 34.2
+   "y": 34.2,
+   "lon": 104,
+   "lat": 35
   },
   "france": {
    "label": "France",
    "kind": "p",
    "x": 50.6,
-   "y": 24.84
+   "y": 24.84,
+   "lon": 2.4,
+   "lat": 46.9
   },
   "ksa": {
    "label": "Arabie saoudite",
    "kind": "p",
    "x": 62.31,
-   "y": 42.96
+   "y": 42.96,
+   "lon": 45,
+   "lat": 24
   },
   "lib": {
    "label": "Libye",
    "kind": "p",
    "x": 54.62,
-   "y": 40.57
+   "y": 40.57,
+   "lon": 17,
+   "lat": 27
   },
   "lyon": {
    "label": "Lyon",
    "kind": "v",
    "x": 51.22,
-   "y": 25.72
+   "y": 25.72,
+   "lon": 4.84,
+   "lat": 45.76
   },
   "maghreb": {
    "label": "Maghreb",
    "kind": "r",
    "x": 50.27,
-   "y": 35.79
+   "y": 35.79,
+   "lon": 1,
+   "lat": 33
   },
   "nga": {
    "label": "Nigeria",
    "kind": "p",
    "x": 52.24,
-   "y": 54.46
+   "y": 54.46,
+   "lon": 8,
+   "lat": 9.5
   },
   "nor": {
    "label": "Norvège",
    "kind": "p",
    "x": 52.06,
-   "y": 14.29
+   "y": 14.29,
+   "lon": 9,
+   "lat": 61
   },
   "paris": {
    "label": "Paris",
    "kind": "v",
    "x": 50.58,
-   "y": 23.32
+   "y": 23.32,
+   "lon": 2.35,
+   "lat": 48.86
   },
   "sahel": {
    "label": "Sahel",
    "kind": "r",
    "x": 50.56,
-   "y": 50.11
+   "y": 50.11,
+   "lon": 2,
+   "lat": 15
   },
   "sanl": {
    "label": "Şanlıurfa, Turquie",
    "kind": "v",
    "x": 60.18,
-   "y": 32.49
+   "y": 32.49,
+   "lon": 38.8,
+   "lat": 37.16
   },
   "tlv": {
    "label": "Tel-Aviv, Israël",
    "kind": "v",
    "x": 59.3,
-   "y": 36.53
+   "y": 36.53,
+   "lon": 34.78,
+   "lat": 32.08
   },
   "tun": {
    "label": "Tunisie",
    "kind": "p",
    "x": 52.52,
-   "y": 35
+   "y": 35,
+   "lon": 9.5,
+   "lat": 34
   },
   "tur": {
    "label": "Turquie",
    "kind": "p",
    "x": 58.6,
-   "y": 31.03
+   "y": 31.03,
+   "lon": 33,
+   "lat": 39
   },
   "uae": {
    "label": "Émirats arabes unis",
    "kind": "p",
    "x": 64.86,
-   "y": 42.96
+   "y": 42.96,
+   "lon": 54.3,
+   "lat": 24
   },
   "uk": {
    "label": "Royaume-Uni",
    "kind": "p",
    "x": 49.56,
-   "y": 20.32
+   "y": 20.32,
+   "lon": -1.8,
+   "lat": 52.8
   },
   "usa": {
    "label": "États-Unis",
    "kind": "p",
    "x": 24.47,
-   "y": 31.03
+   "y": 31.03,
+   "lon": -98,
+   "lat": 39
   },
   "yem": {
    "label": "Yémen",
    "kind": "p",
    "x": 63.21,
-   "y": 49.71
+   "y": 49.71,
+   "lon": 47.5,
+   "lat": 15.5
   },
   "zag": {
    "label": "Zagreb, Croatie",
    "kind": "v",
    "x": 54.03,
-   "y": 25.68
+   "y": 25.68,
+   "lon": 15.98,
+   "lat": 45.81
   }
  },
  "DATA": [
