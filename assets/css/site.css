@@ -347,3 +347,21 @@ p{text-wrap:pretty}
 /* Globe tactile : un doigt tourne, deux doigts zooment ; la fiche reste défilable */
 @media (pointer:coarse){.mapvp{touch-action:none}.mpop{touch-action:pan-y;overscroll-behavior:contain}.rocket,.astro{filter:none}}
 .shelf-act .sdl{border:1.5px solid transparent}.shelf-act .sdl.sdl-old{border-color:var(--ink)}
+/* Fenêtre d'un lieu plus compacte */
+@media (min-width:721px){.mpop{width:320px}}
+.mcard .mthumb img{max-height:96px}
+.mcard h4{font-size:16px !important}
+.mcard p:last-of-type{font-size:14px !important;line-height:1.45 !important}
+.mcard .press{min-height:40px !important;padding:8px 12px !important;font-size:14px !important}
+@media (max-width:720px){
+.mpop{max-height:44vh !important;padding:12px 14px 16px !important}
+.mhead{margin:-12px -14px 8px !important;top:-12px !important;padding:10px 10px 6px 14px !important}
+.mcard .mthumb{max-height:76px;margin-bottom:8px}
+.mcard .mthumb img{max-height:76px}
+.mcard .mthumb-l{font-size:11px;padding:5px 8px}
+.mcard h4{font-size:15px !important;margin:2px 0 !important}
+.mcard p{margin-bottom:6px !important}
+.mcard p:last-of-type{font-size:14px !important;margin-bottom:10px !important}
+.mcard>div:last-child{flex-wrap:nowrap !important}
+.mcard>div:last-child>a{flex:1 1 0;justify-content:center;white-space:nowrap}
+}
