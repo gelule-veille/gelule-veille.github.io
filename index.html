@@ -16,20 +16,29 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div style="font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--ground); min-height: 100vh">
 
-<header style="background: var(--panel); border-bottom: 1px solid var(--line); position: relative; z-index: 5">
+<header class="site-hdr" style="background: var(--panel); border-bottom: 1px solid var(--line); position: relative; z-index: 5">
 <div class="wrap hdr">
 <a href="./" style="display: flex; margin-right: auto"><img class="logo" src="assets/img/logo.svg" alt="G.E.L.U.L.E.S, accueil" width="139" height="52"></a>
 <div class="srch">
 <form role="search" class="sb" id="searchForm" style="display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 14px; background: var(--ground)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3350" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
 <label for="qb" class="visually-hidden">Chercher une lecture</label>
-<input id="qb" type="search" autocomplete="off" placeholder="Chercher dans les lectures" style="flex: 1 1 auto; min-width: 0; font: 500 16px/1.2 Manrope, sans-serif; border: 0; padding: 10px 4px; background: transparent; color: var(--ink); outline: none">
+<input id="qb" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pop" placeholder="Chercher dans les lectures" style="flex: 1 1 auto; min-width: 0; font: 500 16px/1.2 Manrope, sans-serif; border: 0; padding: 10px 4px; background: transparent; color: var(--ink); outline: none">
 <button type="submit" class="press" style="font: 700 15px/1 Manrope, sans-serif; padding: 12px 16px; border: 0; border-radius: 8px; background: var(--ink); color: #ffffff; cursor: pointer">Chercher</button>
 </form>
-<div id="pop" hidden class="pop" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: #ffffff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(31,51,80,0.35); padding: 6px; flex-direction: column"></div>
+<div id="pop" role="listbox" aria-label="Suggestions" hidden class="pop" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: #ffffff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(31,51,80,0.35); padding: 6px; flex-direction: column"></div>
 </div>
 <a href="#abonnement" class="press" style="font-weight: 700; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink)">S'abonner</a>
 </div>
+<nav class="secnav" id="secnav" aria-label="Sections de la page">
+<div class="wrap secnav-in">
+<a href="#numeros" data-sec="numeros">Les numéros</a>
+<a href="#jt" data-sec="jt">Le JT en vidéo</a>
+<a href="#lectures" data-sec="lectures">Chercher une lecture</a>
+<a href="#carte" data-sec="carte">Le globe</a>
+<a href="#outils" data-sec="outils">Outils à télécharger</a>
+</div>
+</nav>
 </header>
 
 <main id="contenu" tabindex="-1">
@@ -41,7 +50,7 @@
 <a class="qa" href="#numeros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Les numéros</a>
 <a class="qa" href="#jt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>Le JT en vidéo</a>
 <a class="qa" href="#lectures"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Chercher une lecture</a>
-<a class="qa" href="#carte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"></path><path d="M9 4v14M15 6v14"></path></svg>La carte</a>
+<a class="qa" href="#carte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"></path><path d="M9 4v14M15 6v14"></path></svg>Le globe</a>
 <a class="qa" href="#outils"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4"></path><path d="M9 13h6M9 16.5h6"></path></svg>Outils à télécharger</a>
 </nav>
 </section>
@@ -58,25 +67,34 @@
 
 <section id="lectures" class="wrap rise" style="padding-top: 56px; padding-bottom: 24px; animation-delay: 220ms">
 <h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Chercher une lecture</h2>
-<p style="margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2)">Les <span data-total></span> études et articles des numéros, par thème. Touchez un thème pour filtrer :</p>
+<p style="margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Les <span data-total></span> études et articles des numéros, avec notre résumé de chacun. Cherchez un mot, ou choisissez un thème.</p>
+<details class="method"><summary>Comment on choisit les lectures</summary><p>La revue de littérature est assistée par une IA, Claude. Nous relisons ensuite les articles suggérés pour sélectionner les plus pertinents. Une attention particulière est portée à éviter l'ethnocentrisme -même si nous sommes conscients des biais inhérents à l'IA et aux inégalités épistémiques.</p></details>
+<form role="search" class="sb lsb" id="lform"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><label for="ql" class="visually-hidden">Chercher dans les lectures et les résumés</label><input id="ql" type="search" autocomplete="off" placeholder="Un pays, un public, un mot (« prison », « Tunisie »…)"></form>
 <div class="chips" id="themes"></div>
 <a href="lectures.html" class="press alllink" style="margin-top: 16px; display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 12px 18px; border-radius: 10px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"></path></svg>Voir toutes les lectures dans un tableau</a>
 <div id="res" hidden></div>
 </section>
 
 <section id="carte" class="wrap rise" style="padding-top: 48px; padding-bottom: 24px; animation-delay: 260ms">
-<h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">La carte des lectures</h2>
-<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Toutes les lectures depuis le n°1, placées sur la carte. Faites glisser pour vous promener, zoomez avec la molette ou avec + et −, touchez un point pour lire le résumé.</p>
+<h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Le globe des lectures</h2>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Toutes les lectures depuis le n°1, sur le globe. <span class="only-fine">Glissez pour le faire tourner, zoomez avec la molette ou avec + et −,</span><span class="only-coarse">Deux doigts pour le faire tourner et zoomer,</span> touchez un point pour lire le résumé.</p>
 <div class="mapvp" id="mapvp">
-<div class="mapin" id="mapin"><img src="assets/img/carte.webp" alt="Carte du monde" draggable="false"><div id="pts"></div></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="space" aria-hidden="true"></div>
+<canvas id="globe" role="img" aria-label="Globe terrestre avec les lieux des lectures"></canvas>
+<div id="rocket" aria-hidden="true"></div>
+<div id="pts"></div>
 <div class="mctl">
 <button type="button" data-zoom="in" aria-label="Zoomer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
 <button type="button" data-zoom="out" aria-label="Dézoomer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button type="button" data-zoom="pause" aria-pressed="false" aria-label="Mettre en pause les animations"><svg class="i-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><svg class="i-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></button>
 <button type="button" data-zoom="reset" aria-label="Voir le monde entier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"></path></svg></button>
 </div>
-<div class="mleg"><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: rgba(201,80,44,0.85); display: inline-block"></span>pays ou ville</span><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px dashed #c9502c; box-sizing: border-box; display: inline-block"></span>région</span><span class="leg-fresh"><i></i>dans le dernier numéro</span><span>taille = nombre de lectures</span></div>
 <div class="mpop" id="mpop" role="dialog" hidden></div>
+<div class="gload" id="gload" role="status">Chargement du globe…</div>
+<div class="ghint" id="ghint" aria-hidden="true">Utilisez deux doigts pour faire tourner le globe</div>
 </div>
+<div class="mleg"><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: rgba(201,80,44,0.85); display: inline-block"></span>pays ou ville</span><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px dashed #c9502c; box-sizing: border-box; display: inline-block"></span>région</span><span class="leg-fresh"><i></i>dans le dernier numéro</span><span>taille = nombre de lectures</span></div>
 <p style="margin: 14px 0 8px; font-weight: 700"><span id="mapCount"></span> · ou choisissez un lieu :</p>
 <div class="chips" id="places"></div>
 <p id="unplaced" style="margin: 8px 0 0; font-size: 14px; color: var(--ink-2)"></p>
@@ -98,21 +116,19 @@
 <h2 id="nextIssue" style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Le n°4 arrive le 16 janvier</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #d6deea">Recevez-le par mail, un message par mois. Gratuit, et désinscription à tout moment.</p>
 </div>
-<form id="subForm" novalidate method="POST" action="https://17bfdadf.sibforms.com/serve/MUIFAOZTSvaGqQgvwZZXPiXdpgOGSvFDgSoU9uFTMuhBmhgyqH_7oPd39P5NJsTqI-2dCVNr0V96Dx8idBLYUzlDy8w62Ib1LjqWk4w5t1Ym4zeyr7DTT2h5fSQrtdNpAHDOZ5TEp4Yg_d8CXWpv5M3FI6gJB4fwBHvskg9pzwOVhaYnPG7VN_1vw3d8aItZAhq_hGuDNp0YSzbpcA==" target="brevo-frame" style="flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<form id="subForm" novalidate method="POST" action="https://17bfdadf.sibforms.com/serve/MUIFAOZTSvaGqQgvwZZXPiXdpgOGSvFDgSoU9uFTMuhBmhgyqH_7oPd39P5NJsTqI-2dCVNr0V96Dx8idBLYUzlDy8w62Ib1LjqWk4w5t1Ym4zeyr7DTT2h5fSQrtdNpAHDOZ5TEp4Yg_d8CXWpv5M3FI6gJB4fwBHvskg9pzwOVhaYnPG7VN_1vw3d8aItZAhq_hGuDNp0YSzbpcA==" style="flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
 <label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; font-weight: 600">Adresse mail<input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="prenom.nom@exemple.fr" style="font: 500 17px/1.2 Manrope, sans-serif; padding: 14px; border: 0; border-radius: 10px; background: #ffffff; color: var(--ink); min-width: 0"></label>
 <button type="submit" class="press" style="flex: 1 0 auto; font: 700 17px/1 Manrope, sans-serif; padding: 17px 22px; border: 0; border-radius: 10px; background: var(--coral); color: #ffffff; cursor: pointer">M'abonner</button>
 <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px">
 <input type="hidden" name="locale" value="fr">
 <p id="subMsg" role="status" style="flex: 1 0 100%; margin: 0; color: #ffd9cc; font-weight: 600"></p>
 </form>
-<iframe name="brevo-frame" id="brevoFrame" title="Inscription" hidden></iframe>
 </div>
-<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2)">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic. Une remarque, une lecture à proposer ? <a href="mailto:gelule.veille@gmail.com">gelule.veille@gmail.com</a></p>
 </section>
 </main>
 <footer style="border-top: 1px solid var(--line); background: var(--panel)">
 <div class="wrap" style="padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; color: var(--ink-2)">
-<span style="margin-right: auto">G.E.L.U.L.E.S · veille mensuelle sur les usages pirates de prégabaline</span>
+<span style="margin-right: auto; flex: 1 1 420px; line-height: 1.5">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic.</span>
 <a class="flink" href="mailto:gelule.veille@gmail.com">gelule.veille@gmail.com</a>
 <a class="flink" href="mentions-legales.html">Mentions légales</a>
 </div>
@@ -120,6 +136,9 @@
 
 <div id="ov" class="ov" hidden></div>
 </div>
+<script src="assets/js/vendor/d3-array.min.js"></script>
+<script src="assets/js/vendor/d3-geo.min.js"></script>
+<script src="assets/js/vendor/topojson-client.min.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/home.js"></script>
 </body>
