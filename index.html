@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script data-goatcounter="https://geluleveille.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--ground); min-height: 100vh">
@@ -86,17 +87,27 @@
 <div class="sub">
 <div style="flex: 1 1 320px; min-width: 0">
 <h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Le n°4 arrive le 16 janvier</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #d6deea">Recevez-le par mail, un message par mois.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #d6deea">Recevez-le par mail, un message par mois. Gratuit, et désinscription à tout moment.</p>
 </div>
-<form id="subForm" novalidate style="flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
-<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; font-weight: 600">Adresse mail<input id="email" type="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" style="font: 500 17px/1.2 Manrope, sans-serif; padding: 14px; border: 0; border-radius: 10px; background: #ffffff; color: var(--ink); min-width: 0"></label>
+<form id="subForm" novalidate method="POST" action="https://17bfdadf.sibforms.com/serve/MUIFAOZTSvaGqQgvwZZXPiXdpgOGSvFDgSoU9uFTMuhBmhgyqH_7oPd39P5NJsTqI-2dCVNr0V96Dx8idBLYUzlDy8w62Ib1LjqWk4w5t1Ym4zeyr7DTT2h5fSQrtdNpAHDOZ5TEp4Yg_d8CXWpv5M3FI6gJB4fwBHvskg9pzwOVhaYnPG7VN_1vw3d8aItZAhq_hGuDNp0YSzbpcA==" target="brevo-frame" style="flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; font-weight: 600">Adresse mail<input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="prenom.nom@exemple.fr" style="font: 500 17px/1.2 Manrope, sans-serif; padding: 14px; border: 0; border-radius: 10px; background: #ffffff; color: var(--ink); min-width: 0"></label>
 <button type="submit" class="press" style="flex: 1 0 auto; font: 700 17px/1 Manrope, sans-serif; padding: 17px 22px; border: 0; border-radius: 10px; background: var(--coral); color: #ffffff; cursor: pointer">M'abonner</button>
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px">
+<input type="hidden" name="locale" value="fr">
 <p id="subMsg" role="status" style="flex: 1 0 100%; margin: 0; color: #ffd9cc; font-weight: 600"></p>
 </form>
+<iframe name="brevo-frame" id="brevoFrame" title="Inscription" hidden></iframe>
 </div>
-<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2)">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic.</p>
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2)">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic. Une remarque, une lecture à proposer ? <a href="mailto:gelule.veille@gmail.com">gelule.veille@gmail.com</a></p>
 </section>
 </main>
+<footer style="border-top: 1px solid var(--line); background: var(--panel)">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; color: var(--ink-2)">
+<span style="margin-right: auto">G.E.L.U.L.E.S · veille mensuelle sur les usages pirates de prégabaline</span>
+<a href="mailto:gelule.veille@gmail.com" style="font-weight: 700">gelule.veille@gmail.com</a>
+<a href="mentions-legales.html" style="font-weight: 700">Mentions légales</a>
+</div>
+</footer>
 
 <div id="ov" class="ov" hidden></div>
 </div>

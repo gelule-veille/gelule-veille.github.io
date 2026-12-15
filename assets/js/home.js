@@ -229,7 +229,7 @@
         '<h3>' + esc(o.title) + '</h3><p>' + esc(o.desc) + '</p><p style="font-size: 14px"><b style="color: var(--ink)">Bus Paris Marseille</b> · ' + esc(o.pages) + '</p>' +
         '<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px"><a class="dlb press" href="' + esc(o.pdf) + '" download="' + esc(o.pdfName) + '">' + ICON_DL + 'PDF · ' + esc(o.pdfSize) + '</a>' +
         (o.docx ? '<a class="press docx" href="' + esc(o.docx) + '" download="' + esc(o.docxName) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>Word à compléter</a>' : '') + '</div></article>';
-    }).join('') + '<article class="tool add"><h3>Votre équipe a fait un outil ?</h3><p>Affiche, plaquette, fiche, vidéo : nous pourrons bientôt l\'ajouter ici avec le nom de votre équipe.</p></article>';
+    }).join('') + '<article class="tool add"><h3>Votre équipe a fait un outil ?</h3><p>Affiche, plaquette, fiche, vidéo : envoyez-le-nous, on l\'ajoute ici avec le nom de votre équipe.</p><a class="press" data-track="contact/proposer-un-outil" href="mailto:gelule.veille@gmail.com?subject=' + encodeURIComponent('Proposer un outil pour G.E.L.U.L.E.S') + '&body=' + encodeURIComponent("Bonjour,\n\nNotre équipe propose cet outil (en pièce jointe) :\n- Titre :\n- Équipe et ville :\n- Public visé :\n- Langues :\n\nMerci !") + '" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700">Proposer un outil</a></article>';
   }
   $('#kitf').addEventListener('click', function (e) { var b = e.target.closest('[data-kf]'); if (b) { S.kf = b.dataset.kf; renderKit(); } });
   renderKit();
@@ -237,15 +237,49 @@
     return '<a href="' + esc(o.href) + '" target="_blank" rel="noopener" class="res inst" style="display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 14px 4px; border-top: ' + (i ? '1px solid var(--line)' : '0') + '; color: var(--ink); text-decoration: none"><span style="flex: 1 1 420px; min-width: 0"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">' + esc(o.type) + '</span><span style="display: block; font-weight: 700; font-size: 16px; line-height: 1.4">' + esc(o.title) + '</span></span><span style="flex: 0 1 auto; font-size: 14px; color: var(--ink-2)">' + esc(o.org) + ' ↗</span></a>';
   }).join('');
 
-  /* ---------- Abonnement (pas encore branché à un service d'envoi) ---------- */
+  /* ---------- Abonnement : formulaire envoyé à Brevo (liste « Abonnés G.E.L.U.L.E.S ») ---------- */
+  var sent = false;
   $('#subForm').addEventListener('submit', function (e) {
-    e.preventDefault();
     var v = $('#email').value.trim(), msg = $('#subMsg'), f = e.currentTarget;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      e.preventDefault();
       msg.textContent = "Vérifiez l'adresse : il manque sans doute un @ ou un point.";
       f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); return;
     }
-    msg.textContent = "Merci ! L'inscription par mail ouvre très bientôt : votre adresse n'a pas encore été enregistrée.";
+    sent = true;
+    f.querySelector('button[type="submit"]').disabled = true;
+    msg.textContent = 'Inscription en cours…';
+    track('abonnement/inscription', 'Inscription à la newsletter');
+  });
+  $('#brevoFrame').addEventListener('load', function () {
+    if (!sent) return;
+    sent = false;
+    var f = $('#subForm');
+    f.querySelector('button[type="submit"]').disabled = false;
+    $('#email').value = '';
+    $('#subMsg').textContent = "C'est noté ! Vous recevrez le n°4 le 16 janvier. Si un mail de confirmation arrive, cliquez sur son lien (et pensez à regarder dans les indésirables).";
+  });
+
+  /* ---------- Mesure d'audience (GoatCounter, sans cookies) : téléchargements et clics utiles ---------- */
+  function track(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (err) { }
+  }
+  var slug = function (x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a, button'); if (!a) return;
+    if (a.dataset.track) { track(a.dataset.track); return; }
+    if (a.hasAttribute('download')) { track('telechargement/' + a.getAttribute('download'), 'Téléchargement : ' + a.getAttribute('download')); return; }
+    if (a.matches('[data-flip]')) { track('feuilletage/n' + S.open, 'Feuilletage du n°' + S.open); return; }
+    if (a.matches('[data-place]')) { track('carte/' + a.dataset.place, 'Carte : ' + PLACES[a.dataset.place].label); return; }
+    if (a.matches('[data-open]')) { track('numero/n' + a.dataset.open, 'Ouverture du n°' + a.dataset.open); return; }
+    if (a.matches('[data-theme]')) { track('theme/' + a.dataset.theme, 'Thème : ' + a.dataset.theme); return; }
+    if (a.tagName === 'A' && a.target === '_blank') { track('source/' + slug(a.textContent), 'Source : ' + a.textContent.trim().slice(0, 80)); return; }
+    if (a.tagName === 'A' && /^mailto:/.test(a.getAttribute('href') || '')) track('contact/mail', 'Clic sur l\'adresse mail');
+  }, true);
+  var searchTimer = null;
+  qb.addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { var w = words(); if (w.length) track('recherche/' + slug(S.q), 'Recherche : ' + S.q.trim().slice(0, 60)); }, 1500);
   });
 
   renderThemes();

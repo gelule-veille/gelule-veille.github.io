@@ -55,5 +55,9 @@
     render();
   });
   $('#clear').addEventListener('click', function () { S.q = ''; S.theme = null; S.num = 'all'; $('#qt').value = ''; $('#num').value = 'all'; render(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.ttl'); if (!a) return;
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'source/tableau', title: 'Source ouverte depuis le tableau : ' + a.textContent.trim().slice(0, 80), event: true }); } catch (err) { }
+  }, true);
   render();
 })();
