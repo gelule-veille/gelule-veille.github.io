@@ -494,7 +494,7 @@ window.GELULES = {
    "d": "02/10/26",
    "n": 1,
    "sec": "Presse et marchés",
-   "href": "https://thenationalnews.com",
+   "href": "https://www.thenationalnews.com/news/uae/2026/10/02/dubai-police-seize-23-tonnes-of-drugs-worth-dh115m-and-arrest-14-suspects/",
    "pays": "Émirats arabes unis",
    "tags": [
     "marche"
@@ -513,7 +513,7 @@ window.GELULES = {
    "d": "09/26",
    "n": 1,
    "sec": "Presse et marchés",
-   "href": "https://ofdt.fr",
+   "href": "https://www.ofdt.fr/sites/ofdt/files/2026-09/rapport-trend-bordeaux-na-2025_1.pdf",
    "pays": "France (Bordeaux, Pau)",
    "tags": [
     "exil",
@@ -644,7 +644,7 @@ window.GELULES = {
    "d": "05/05/26",
    "n": 2,
    "sec": "Sciences sociales",
-   "href": "https://beh.santepubliquefrance.fr",
+   "href": "https://beh.santepubliquefrance.fr/beh/2026/11/2026_11_2.html",
    "pays": "France",
    "tags": [
     "exil"
@@ -663,7 +663,7 @@ window.GELULES = {
    "d": "13/11/26",
    "n": 2,
    "sec": "Données publiques",
-   "href": "https://ansm.sante.fr",
+   "href": "https://ansm.sante.fr/uploads/2026/11/13/20261113-plaquette-osiap-2025.pdf",
    "pays": "France",
    "tags": [],
    "pub": "—",
@@ -680,7 +680,7 @@ window.GELULES = {
    "d": "04/11/26",
    "n": 2,
    "sec": "Données publiques",
-   "href": "https://ons.gov.uk",
+   "href": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsrelatedtodrugpoisoninginenglandandwales/2025registrations",
    "pays": "Angleterre et pays de Galles",
    "tags": [
     "deces"
@@ -699,7 +699,7 @@ window.GELULES = {
    "d": "06/10/26",
    "n": 2,
    "sec": "Données publiques",
-   "href": "https://unodc.org",
+   "href": "https://www.unodc.org/westandcentralafrica/uploads/documents/CEMAC_medical_report_FR_Web1_SP.pdf",
    "pays": "Afrique centrale",
    "tags": [
     "marche"
@@ -738,7 +738,7 @@ window.GELULES = {
    "d": "13/11/26",
    "n": 2,
    "sec": "Presse et marchés",
-   "href": "https://nawaat.org",
+   "href": "https://nawaat.org/2026/11/13/addictions-en-tunisie-jeunesse-otage-du-lyrica/",
    "pays": "Tunisie",
    "tags": [
     "usagers"
@@ -757,7 +757,7 @@ window.GELULES = {
    "d": "11/11/26",
    "n": 2,
    "sec": "Presse et marchés",
-   "href": "https://aljazeera.net",
+   "href": "https://www.aljazeera.net/health/2026/11/11/%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%84%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D9%86%D8%AA-%D9%8A%D9%83%D8%B4%D9%81-%D8%A7%D9%84%D8%A8%D8%AC%D8%A8%D8%AC-%D9%85%D9%86-%D8%AF%D9%88%D8%A7%D8%A1",
    "pays": "Yémen",
    "tags": [
     "usagers",

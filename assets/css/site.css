@@ -365,3 +365,6 @@ p{text-wrap:pretty}
 .mcard>div:last-child{flex-wrap:nowrap !important}
 .mcard>div:last-child>a{flex:1 1 0;justify-content:center;white-space:nowrap}
 }
+
+/* Points du globe placés par transform (plus léger que left/top) */
+#pts .pt{left:0;top:0;will-change:transform}

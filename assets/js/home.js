@@ -276,7 +276,8 @@
   var grat = HAS_D3 ? d3.geoGraticule10() : null;
   var Gl = { rot: [-12, -28, 0], k: 1, land: null, borders: null, hi: false, spin: !reduce, idleT: null };
   var W = 0, H = 0, DPR = 1, BASE = 1, STARS = [], starsDone = false, drawPend = false;
-  function requestDraw() { if (drawPend) return; drawPend = true; requestAnimationFrame(function () { drawPend = false; draw(); }); }
+  var lastMove = 0, fullT = null;
+  function requestDraw() { lastMove = performance.now(); clearTimeout(fullT); fullT = setTimeout(draw, 170); if (drawPend) return; drawPend = true; requestAnimationFrame(function () { drawPend = false; draw(); }); }
   var K_MIN = 0.45, K_MAX = 9;
   function rnd(seed) { return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
   function resize() {
@@ -291,7 +292,7 @@
     if (!HAS_D3) return;
     fetch(file).then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); }).then(function (w) {
       globeMsg('');
-      Gl.land = topojson.feature(w, w.objects.countries);
+      Gl.land = topojson.feature(w, w.objects.land || w.objects.countries);
       Gl.borders = topojson.mesh(w, w.objects.countries, function (a, b) { return a !== b; });
       Gl.hi = hi; draw();
     }).catch(function () { if (!hi) globeMsg('Le globe n\'a pas pu se charger. Choisissez un lieu dans la liste ci-dessous.'); });
@@ -319,6 +320,30 @@
   var LL = function (id) { return [PLACES[id].lon, PLACES[id].lat]; };
   var screenPos = {};
 
+  /* Halo, océan et ombrage ne dépendent que de la taille : dessinés une fois, puis recopiés */
+  var layerCache = { key: '' };
+  function sphereLayers(R) {
+    var key = W + 'x' + H + '@' + DPR + ':' + R.toFixed(1);
+    if (layerCache.key === key) return layerCache;
+    function mk(fn) { var c = document.createElement('canvas'); c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); var x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); fn(x); return c; }
+    var cx = W / 2, cy = H / 2;
+    layerCache = { key: key,
+      back: mk(function (x) {
+        var glow = x.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.16);
+        glow.addColorStop(0, 'rgba(120,180,220,0.35)'); glow.addColorStop(1, 'rgba(120,180,220,0)');
+        x.fillStyle = glow; x.beginPath(); x.arc(cx, cy, R * 1.16, 0, 6.283); x.fill();
+        var ocean = x.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R);
+        ocean.addColorStop(0, '#3a6390'); ocean.addColorStop(1, '#1b3150');
+        x.fillStyle = ocean; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+      }),
+      front: mk(function (x) {
+        var shade = x.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.2, cx, cy, R * 1.02);
+        shade.addColorStop(0, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(10,20,40,0.28)');
+        x.fillStyle = shade; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+        x.strokeStyle = 'rgba(255,255,255,0.35)'; x.lineWidth = 1; x.stroke();
+      }) };
+    return layerCache;
+  }
   function draw() {
     if (!W) resize();
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -336,21 +361,15 @@
     if (!HAS_D3) return;
     var R = BASE * Gl.k;
     proj.translate([W / 2, H / 2]).scale(R).rotate(Gl.rot);
-    var glow = ctx.createRadialGradient(W / 2, H / 2, R * 0.96, W / 2, H / 2, R * 1.16);
-    glow.addColorStop(0, 'rgba(120,180,220,0.35)'); glow.addColorStop(1, 'rgba(120,180,220,0)');
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(W / 2, H / 2, R * 1.16, 0, 6.283); ctx.fill();
-    var ocean = ctx.createRadialGradient(W / 2 - R * 0.35, H / 2 - R * 0.35, R * 0.1, W / 2, H / 2, R);
-    ocean.addColorStop(0, '#3a6390'); ocean.addColorStop(1, '#1b3150');
-    ctx.beginPath(); gpath({ type: 'Sphere' }); ctx.fillStyle = ocean; ctx.fill();
-    ctx.beginPath(); gpath(grat); ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 0.6; ctx.stroke();
+    var lite = COARSE && (anim || performance.now() - lastMove < 150);
+    var L = sphereLayers(R);
+    ctx.drawImage(L.back, 0, 0, W, H);
+    if (!lite) { ctx.beginPath(); gpath(grat); ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 0.6; ctx.stroke(); }
     if (Gl.land) {
       ctx.beginPath(); gpath(Gl.land); ctx.fillStyle = '#eef2f6'; ctx.fill();
-      ctx.beginPath(); gpath(Gl.borders); ctx.strokeStyle = '#9fb0c4'; ctx.lineWidth = 0.6; ctx.stroke();
+      if (!lite) { ctx.beginPath(); gpath(Gl.borders); ctx.strokeStyle = '#9fb0c4'; ctx.lineWidth = 0.6; ctx.stroke(); }
     }
-    var shade = ctx.createRadialGradient(W / 2 - R * 0.3, H / 2 - R * 0.3, R * 0.2, W / 2, H / 2, R * 1.02);
-    shade.addColorStop(0, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(10,20,40,0.28)');
-    ctx.beginPath(); gpath({ type: 'Sphere' }); ctx.fillStyle = shade; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.drawImage(L.front, 0, 0, W, H);
     if (Gl.k > (COARSE ? 4 : 2.6) && !Gl.hi && !Gl.loadingHi) { Gl.loadingHi = true; loadWorld('assets/data/countries-50m.json', true); }
     placePoints();
   }
@@ -362,7 +381,7 @@
       var on = d3.geoDistance(ll, center) < Math.PI / 2 - 0.03;
       var p = on ? proj(ll) : null;
       screenPos[id] = p;
-      b.style.left = p ? p[0] + 'px' : '-999px'; b.style.top = p ? p[1] + 'px' : '-999px';
+      var tf = p ? 'translate3d(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px,0)' : 'translate3d(-999px,-999px,0)'; if (b._tf !== tf) { b._tf = tf; b.style.transform = tf; }
       b.classList.toggle('off', !on);
       b.classList.toggle('is-sel', id === S.place);
       if (on && id !== S.place) vis.push({ ids: [id], c: counts[id], x: p[0], y: p[1] });
@@ -391,7 +410,7 @@
       }).join('');
     }
     var cb = clu.children;
-    for (var g = 0; g < groups.length; g++) { cb[g].style.left = groups[g].x + 'px'; cb[g].style.top = groups[g].y + 'px'; }
+    for (var g = 0; g < groups.length; g++) cb[g].style.transform = 'translate3d(' + groups[g].x.toFixed(1) + 'px,' + groups[g].y.toFixed(1) + 'px,0)';
     positionPopup();
   }
 
@@ -403,7 +422,7 @@
     raf = null;
     if (!visible || document.hidden || still()) return;
     if (now - lastAct > 60000) return; /* une minute sans geste : on s'arrête, étoiles fixes */
-    if (now - lastFrame >= 32) { /* environ 30 images par seconde */
+    if (now - lastFrame >= (COARSE ? 40 : 32)) { /* environ 30 images par seconde */
       lastFrame = now;
       if (Gl.spin && !S.place && !drag && !anim) Gl.rot[0] += 0.12;
       draw();
@@ -553,7 +572,7 @@
   }, { passive: false });
   function endTouch(e) {
     if (e.touches.length < 2 && tg) { tg = null; if (e.touches.length === 1) startOne(e.touches[0]); }
-    if (e.touches.length === 0) { one = null; vp.classList.remove('is-drag'); kick(); }
+    if (e.touches.length === 0) { one = null; vp.classList.remove('is-drag'); draw(); kick(); }
   }
   vp.addEventListener('touchend', endTouch);
   vp.addEventListener('touchcancel', endTouch);
