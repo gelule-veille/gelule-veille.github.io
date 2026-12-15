@@ -1,5 +1,5 @@
 /* G.E.L.U.L.E.S — page « Toutes les lectures » */
-:root{--ground:#eef2f6;--panel:#ffffff;--ink:#1f3350;--ink-2:#4a5a70;--line:#d3dbe5;--coral:#c9502c;--coral-dark:#a63f20;--blue:#2c5a8a;--shelf:#dfe6ee;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--ground:#eef2f6;--panel:#ffffff;--ink:#1f3350;--ink-2:#4a5a70;--line:#d3dbe5;--coral:#c64e2b;--coral-dark:#a63f20;--blue:#2c5a8a;--shelf:#dfe6ee;--ease:cubic-bezier(.2,.8,.2,1)}
 body{margin:0;background:var(--ground)}
 a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--ink)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -68,6 +68,21 @@ tbody td.c-src{font-size:14px}
 [hidden]{display:none !important}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;font-weight:700;padding:12px 16px;border-radius:10px;text-decoration:none;transition:top .15s}
-.skip:focus{top:12px;color:#fff}
+.skip:focus,.skip:hover{top:12px;color:#fff}
 main:focus{outline:none}
 .flink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* Polish Impeccable (15/12) */
+a.num{color:var(--ink);text-decoration:none}a.num:hover{background:var(--ink);color:#fff}
+.num .pg{font-weight:600}
+.ttl{display:inline-block;padding:4px 0}
+.sum{margin-top:4px}
+.sum summary{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-weight:700;font-size:14px;color:var(--blue);cursor:pointer;list-style:none}
+.sum summary::-webkit-details-marker{display:none}
+.sum summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.sum[open] summary::before{transform:rotate(45deg)}
+.sum p{margin:4px 0 8px;font-size:15px;line-height:1.55;color:var(--ink);max-width:68ch;font-weight:400}
+.golink{min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:700 14px/1.2 Manrope,sans-serif;cursor:pointer}
+.golink:hover{border-color:var(--ink)}
+#qt::placeholder{color:var(--ink-2);opacity:1}
+td.c-date{white-space:nowrap}
