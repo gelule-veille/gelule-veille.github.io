@@ -206,8 +206,7 @@ main:focus{outline:none}
 .shelf-act .sdl,.shelf-act .sfl{justify-content:center}
 }
 @media (max-width:720px){.peek{display:none}}
-.js-reveal main>section.rise{animation:none;opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js-reveal main>section.rise.in{opacity:1;transform:none}
+.js-reveal main>section.rise{animation:none}
 a.press.is-done{background-color:var(--ink) !important;color:#fff !important;border-color:var(--ink) !important;justify-content:center}
 a.press.is-done .chk{stroke-dasharray:24;animation:draw .45s var(--ease) both}
 .pt.fresh::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--coral);opacity:0;animation:halo 2.4s ease-out infinite;pointer-events:none}
@@ -399,3 +398,29 @@ p{text-wrap:pretty}
 .kbody .dlb{display:inline-flex;gap:8px;align-items:center;align-self:flex-start;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .kbody .dlb:hover{color:#fff;background:#2a4468}
 .kbody .kact{flex-wrap:nowrap}
+
+/* ---------- Apparition progressive (16/12) ---------- */
+/* Chaque section : ses éléments arrivent l'un après l'autre */
+.js-reveal main>section.rise>*{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.js-reveal main>section.rise.in>*{opacity:1;transform:none}
+.js-reveal main>section.rise.in>*:nth-child(2){transition-delay:.08s}
+.js-reveal main>section.rise.in>*:nth-child(3){transition-delay:.16s}
+.js-reveal main>section.rise.in>*:nth-child(4){transition-delay:.24s}
+.js-reveal main>section.rise.in>*:nth-child(5){transition-delay:.32s}
+.js-reveal main>section.rise.in>*:nth-child(n+6){transition-delay:.4s}
+/* Listes : cartes des numéros et outils, en cascade (rejoue aussi quand on change de filtre) */
+.js-reveal main>section.rise .shelf>.item,.js-reveal main>section.rise .klist>.kitem{opacity:0}
+.js-reveal main>section.rise.in .shelf>.item,.js-reveal main>section.rise.in .klist>.kitem{animation:rise .55s var(--ease) .2s both}
+.js-reveal main>section.rise.in .shelf>.item:nth-child(2),.js-reveal main>section.rise.in .klist>.kitem:nth-child(2){animation-delay:.28s}
+.js-reveal main>section.rise.in .shelf>.item:nth-child(3),.js-reveal main>section.rise.in .klist>.kitem:nth-child(3){animation-delay:.36s}
+.js-reveal main>section.rise.in .shelf>.item:nth-child(4),.js-reveal main>section.rise.in .klist>.kitem:nth-child(4){animation-delay:.44s}
+.js-reveal main>section.rise.in .shelf>.item:nth-child(n+5),.js-reveal main>section.rise.in .klist>.kitem:nth-child(n+5){animation-delay:.52s}
+/* Fenêtre du globe : l'aperçu de la page arrive en fondu, sur un fond qui l'attend */
+.mthumb{background:linear-gradient(100deg,#f3f6f9 30%,#e9eef4 50%,#f3f6f9 70%) 0 0/200% 100%;animation:shimmer 1.2s linear infinite}
+.mthumb img{opacity:0;transition:opacity .45s var(--ease),transform .4s var(--ease)}
+.mthumb img.ok{opacity:1}
+.mthumb:has(img.ok){animation:none;background:#fff}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.mthumb{animation:none}.mthumb img{transition:none}.js-reveal .klist>.kitem,.js-reveal .shelf>.item{animation:none;opacity:1}}
+.mcard .mthumb{height:96px}.mcard .mthumb img{height:96px;object-fit:cover;object-position:top}
+@media (max-width:720px){.mcard .mthumb,.mcard .mthumb img{height:76px}}

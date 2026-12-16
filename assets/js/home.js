@@ -36,12 +36,19 @@
   /* ---------- Les sections apparaissent quand on les atteint ---------- */
   (function () {
     var secs = document.querySelectorAll('main > section.rise');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.documentElement.classList.add('js-reveal');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    secs.forEach(function (s) { io.observe(s); });
+    var root = document.documentElement;
+    if (!root.classList.contains('js-reveal')) return;
+    function start() {
+      if (root.classList.contains('js-go')) return;
+      root.classList.add('js-go');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+      secs.forEach(function (s) { io.observe(s); });
+    }
+    /* On attend la police (au plus 700 ms) pour que le texte n'apparaisse qu'une fois, dans sa forme finale */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    setTimeout(start, 700);
   })();
 
   /* ---------- Menu de sections : apparaît quand l'accès rapide sort de l'écran, suit la section en cours ---------- */
@@ -477,7 +484,7 @@
     var pi = Math.min(S.pi, items.length - 1), r = items[pi], iss = issueBy[r.n], P = PLACES[S.place];
     pop.setAttribute('aria-label', P.label);
     pop.innerHTML = '<div class="mhead"><p style="margin: 0; margin-right: auto; font-weight: 800; font-size: 16px; line-height: 1.25; min-width: 0">' + esc(P.label) + (items.length > 1 ? '' : ' <span style="font-weight: 600; color: var(--ink-2)">· 1 lecture</span>') + '</p>' + (items.length > 1 ? '<span class="mpager"><button type="button" class="press mclose" data-lect="-1" aria-label="Lecture précédente"' + (pi === 0 ? ' disabled' : '') + '>' + ICON_L + '</button><span class="mpage" aria-live="polite"><span class="visually-hidden">Lecture </span>' + (pi + 1) + '<span aria-hidden="true">/</span><span class="visually-hidden"> sur </span>' + items.length + '</span><button type="button" class="press mclose" data-lect="1" aria-label="Lecture suivante"' + (pi >= items.length - 1 ? ' disabled' : '') + '>' + ICON_R + '</button></span>' : '') + '<button type="button" class="press mclose" data-unpick aria-label="Fermer">' + ICON_X + '</button></div>' +
-      '<div class="mcard">' + (r.thumb ? '<button type="button" class="mthumb" data-gopage="' + r.n + ',' + r.tpage + '" aria-label="Voir ce passage dans le n°' + r.n + ', page ' + r.tpage + '"><img src="' + esc(r.thumb) + '" alt=""><span class="mthumb-l">Dans le n°' + r.n + ', p. ' + r.tpage + ' · feuilleter</span></button>' : '') +
+      '<div class="mcard">' + (r.thumb ? '<button type="button" class="mthumb" data-gopage="' + r.n + ',' + r.tpage + '" aria-label="Voir ce passage dans le n°' + r.n + ', page ' + r.tpage + '"><img src="' + esc(r.thumb) + '" alt="" onload="this.classList.add(\'ok\')"' + (thumbOk[r.thumb] ? ' class="ok"' : '') + '><span class="mthumb-l">Dans le n°' + r.n + ', p. ' + r.tpage + ' · feuilleter</span></button>' : '') +
       '<span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">n°' + r.n + ' · ' + esc(r.sec) + '</span>' +
       '<h4 style="margin: 4px 0 4px; font-size: 18px; line-height: 1.3; font-weight: 800">' + esc(r.t) + '</h4>' +
       '<p style="margin: 0 0 10px; font-size: 13px; color: var(--ink-2)">' + esc(r.src) + ' · ' + fmtD(r.d) + '</p>' +
@@ -667,6 +674,24 @@
   if (HAS_D3) loadWorld('assets/data/countries-110m.json', false);
   draw();
   mq.addEventListener('change', function () { resize(); draw(); });
+
+  /* ---------- Images des fenêtres du globe : chargées à l'avance, en tâche de fond ---------- */
+  var thumbOk = {};
+  (function () {
+    var done = false;
+    function go() {
+      if (done) return; done = true;
+      var list = {}; DATA.forEach(function (r) { if (r.thumb) list[r.thumb] = 1; });
+      Object.keys(list).forEach(function (u, i) {
+        setTimeout(function () { var im = new Image(); im.onload = function () { thumbOk[u] = 1; }; im.src = u; }, i * 60);
+      });
+    }
+    var el = document.getElementById('carte');
+    if (el && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); (window.requestIdleCallback || setTimeout)(go); } }, { rootMargin: '600px 0px' });
+      io.observe(el);
+    } else setTimeout(go, 2000);
+  })();
 
   /* ---------- Outils ---------- */
   var KF = [['all', 'Tout'], ['perso', 'Pour les personnes concernées'], ['pro', 'Pour les professionnels'], ['Arabe', 'En arabe'], ['Darija', 'En darija'], ['FALC', 'Facile à lire (FALC)']];
