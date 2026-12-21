@@ -174,6 +174,12 @@ Arrondis moyens et constants : 6 px pour les couvertures et pages, 8–10 px pou
 
 **Fiche de lieu (globe)** : en-tête collant (lieu, « 1/4 », précédent, suivant, fermer), vignette d'extrait cliquable vers la page du numéro, résumé, Télécharger + Voir la source. Sur mobile : feuille basse de 55vh, fermée quand le globe sort de l'écran.
 
+**Moments de la gélule (delight)** : la gélule n'apparaît qu'aux fins de parcours. Dernière page d'un numéro : sous la navigation, une carte avec la gélule et une seule action (« Le n°4 arrive le 16 janvier · Le recevoir par mail », ou feuilleter le numéro suivant) ; la phrase « Vous avez tout lu, comme elle » vit dans le PDF lui-même. Abonnement : la gélule décolle avec une petite flamme (#f4a340 / #ffe08a, même dessin que la fusée, keyframes `liftflame` distinctes de `flame`) puis se pose sur la coche. Pastilles honnêtes, gardées sur l'appareil : « Lu » sarcelle (#e3f0ee, texte #1f5f5b) seulement quand toutes les pages ont été vues dans la liseuse ; sinon « Téléchargé » gris-bleu (#e8edf3). Dans les résultats, « Copier la référence » donne une citation propre (titre, source, date, lien) et confirme « Copiée, prête pour votre compte rendu ». Recherche vide : 4 relances en un geste.
+
+**Moments overdrive** : (1) la couverture cliquée sur l'étagère se transforme en liseuse et y revient à la fermeture (View Transitions, 0,55 s ; ouverture simple sur les navigateurs sans support ou avec animations réduites). (2) Au premier téléchargement de chaque numéro, la fusée SAROUKH traverse l'écran, lâche la couverture sur le bouton, qui reste en état « envoi » (encre) jusqu'à l'atterrissage puis passe à « Téléchargé », et repart (2,1 s, une seule fois par numéro et par appareil, jamais avec animations réduites, n'empêche pas le téléchargement).
+
+**Overdrive (21/12)** : (3) une recherche qui nomme un lieu (« Tunisie ») propose une puce nuit spatiale « Voir Tunisie sur le globe » qui fait défiler, tourner le globe et ouvrir la fiche. (4) Sur ordinateur, la première fois qu'on voit l'étagère, les couvertures arrivent en éventail autour du n°3 puis se posent (1,1 s, une fois, jamais avec animations réduites). (5) Globe allégé : dégradés mis en cache, étoiles à 5 images/s ; si un dessin dépasse 14 ms en moyenne, mode léger automatique (15 images/s en rotation libre, frontières et graticule dessinés seulement à l'arrêt, densité réduite).
+
 **Focus** : contour corail 3 px décalé de 2 px sur tous les éléments interactifs, vidéos comprises.
 
 ## Do's and Don'ts
