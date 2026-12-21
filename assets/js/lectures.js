@@ -58,6 +58,10 @@
     $('#count').textContent = list.length + (list.length > 1 ? ' lectures' : ' lecture') + (filtered ? ' sur ' + DATA.length : '');
     $('#clear').hidden = !filtered;
     $('#empty').hidden = list.length > 0;
+    if (!list.length) {
+      var sug = ['prison', 'Tunisie', 'Algérie', 'exilés', 'décès', 'surdose', 'mineurs', 'Norvège', 'Sahel', 'Turquie'].map(function (w) { var n = norm(w); return [w, DATA.filter(function (r) { return norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + r.pub + ' ' + (r.res || '')).indexOf(n) >= 0; }).length]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
+      $('#trybox').innerHTML = sug.map(function (x) { return '<button type="button" class="chip trychip" data-try="' + esc(x[0]) + '">' + esc(x[0]) + '<span class="cnt">' + x[1] + '</span></button>'; }).join('');
+    }
     saveUrl();
     document.querySelectorAll('[data-sort]').forEach(function (b) {
       var on = b.dataset.sort === S.sort;
@@ -76,6 +80,7 @@
     render();
   });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-clearall]')) $('#clear').click(); });
+  document.addEventListener('click', function (e) { var t = e.target.closest('[data-try]'); if (!t) return; S.q = $('#qt').value = t.dataset.try; S.theme = null; S.num = 'all'; $('#num').value = 'all'; render(); });
   $('#clear').addEventListener('click', function () { S.q = ''; S.theme = null; S.num = 'all'; $('#qt').value = ''; $('#num').value = 'all'; render(); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a.ttl'); if (!a) return;
