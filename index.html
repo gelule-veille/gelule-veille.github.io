@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>G.E.L.U.L.E.S · veille mensuelle sur les usages pirates de prégabaline</title>
-<meta name="description" content="Un numéro par mois qui résume ce qui s'écrit sur les usages pirates de la prégabaline (Lyrica, « Saroukh »), pour les équipes de soin et d'accompagnement.">
+<meta name="description" content="Un numéro par mois qui résume ce qui s'écrit sur les usages pirates de la prégabaline (Lyrica, « Saroukh »), pour les équipes de soin et d'accompagnement.">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 
 <header class="site-hdr" style="background: var(--panel); border-bottom: 1px solid var(--line); position: relative; z-index: 5">
 <div class="wrap hdr">
-<a href="./" style="display: flex; margin-right: auto"><img class="logo" src="assets/img/logo.svg" alt="G.E.L.U.L.E.S, accueil" width="139" height="52"></a>
+<a href="./" class="brand"><img class="logo" src="assets/img/logo-header.svg" alt="G.E.L.U.L.E.S, accueil" width="43" height="52"><span class="wm" aria-hidden="true">G<i>.</i>E<i>.</i>L<i>.</i>U<i>.</i>L<i>.</i>E<i>.</i>S</span></a>
 <div class="srch">
 <form role="search" class="sb" id="searchForm" style="display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 14px; background: var(--ground)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3350" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
@@ -42,7 +42,8 @@
 </header>
 
 <main id="contenu" tabindex="-1">
-<section class="wrap rise" style="padding-top: 44px">
+<section class="wrap rise hero" style="padding-top: 44px">
+<img class="hero-g" src="assets/img/gelule-hero.svg" alt="" width="1230" height="970">
 <p class="eyebrow">G.E.L.U.L.E.S · Groupe d'Échange de Littérature sur les Usages de Lyrica en Street</p>
 <h1 class="h1">Un numéro par mois, à lire ou à télécharger</h1>
 <p class="lead">G.E.L.U.L.E.S résume ce qui s'écrit sur les usages pirates de la prégabaline, pour les équipes de soin et d'accompagnement.</p>
@@ -60,8 +61,10 @@
 </section>
 
 <section id="jt" class="wrap rise" style="padding-top: 56px; animation-delay: 180ms">
+<div class="jt-txt">
 <h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Le JT de la gélule</h2>
 <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Chaque numéro résumé en trois minutes par la gélule, à regarder ou à partager.</p>
+</div>
 <div class="vids" id="vids"></div>
 </section>
 
@@ -69,9 +72,11 @@
 <h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 800">Chercher une lecture</h2>
 <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46em">Les <span data-total></span> études et articles des numéros, avec notre résumé de chacun. Cherchez un mot, ou choisissez un thème.</p>
 <details class="method"><summary>Comment on choisit les lectures</summary><p>La revue de littérature est assistée par une IA, Claude. Nous relisons ensuite les articles suggérés pour sélectionner les plus pertinents. Une attention particulière est portée à éviter l'ethnocentrisme -même si nous sommes conscients des biais inhérents à l'IA et aux inégalités épistémiques.</p></details>
-<form role="search" class="sb lsb" id="lform"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><label for="ql" class="visually-hidden">Chercher dans les lectures et les résumés</label><input id="ql" type="search" autocomplete="off" placeholder="Un pays, un public, un mot (« prison », « Tunisie »…)"></form>
+<div class="lrow">
+<form role="search" class="sb lsb" id="lform"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><label for="ql" class="visually-hidden">Chercher dans les lectures et les résumés</label><input id="ql" type="search" autocomplete="off" placeholder="Un pays, un public, un mot (« prison », « Tunisie »…)"></form>
+<a href="lectures.html" class="press alllink" style="display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 12px 18px; border-radius: 10px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"></path></svg>Voir toutes les lectures dans un tableau</a>
+</div>
 <div class="chips" id="themes"></div>
-<a href="lectures.html" class="press alllink" style="margin-top: 16px; display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 12px 18px; border-radius: 10px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"></path></svg>Voir toutes les lectures dans un tableau</a>
 <div id="res" hidden></div>
 </section>
 
@@ -128,7 +133,7 @@
 </main>
 <footer style="border-top: 1px solid var(--line); background: var(--panel)">
 <div class="wrap" style="padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; color: var(--ink-2)">
-<span style="margin-right: auto; flex: 1 1 420px; line-height: 1.5">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic.</span>
+<span style="margin-right: auto; flex: 1 1 420px; line-height: 1.5">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic.</span>
 <a class="flink" href="mailto:gelule.veille@gmail.com">gelule.veille@gmail.com</a>
 <a class="flink" href="mentions-legales.html">Mentions légales</a>
 </div>

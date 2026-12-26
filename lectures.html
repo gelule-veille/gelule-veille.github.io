@@ -18,16 +18,16 @@
 
 <header style="background: var(--panel); border-bottom: 1px solid var(--line)">
 <div class="wrap hdr">
-<a href="./" style="display: flex; margin-right: auto"><img class="logo" src="assets/img/logo.svg" alt="G.E.L.U.L.E.S, accueil" width="139" height="52"></a>
-<a href="./#numeros" class="press" style="font-weight: 700; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink)">Les numéros</a>
-<a href="./#abonnement" class="press" style="font-weight: 700; padding: 12px 16px; border-radius: 10px; background: var(--coral); text-decoration: none; color: #ffffff">S'abonner</a>
+<a href="./" class="brand"><img class="logo" src="assets/img/logo-header.svg" alt="G.E.L.U.L.E.S, accueil" width="43" height="52"><span class="wm" aria-hidden="true">G<i>.</i>E<i>.</i>L<i>.</i>U<i>.</i>L<i>.</i>E<i>.</i>S</span></a>
+<a href="./#numeros" class="press hdr-num" style="font-weight: 700; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink)">Les numéros</a>
+<a href="./#abonnement" class="press" style="font-weight: 700; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink)">S'abonner</a>
 </div>
 </header>
 
 <main id="contenu" tabindex="-1" class="wrap rise" style="padding-top: 28px; padding-bottom: 64px">
 <p style="margin: 0 0 16px"><a href="./" style="font-weight: 700; display: inline-flex; gap: 6px; align-items: center; padding: 8px 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Accueil</a></p>
 <h1 class="h1">Toutes les lectures</h1>
-<p class="lead">Les <span data-total></span> études et articles parus dans les numéros 1 à 3. Chaque titre ouvre la source ; « Notre résumé » se déplie juste en dessous, et le numéro mène à la bonne page.</p>
+<p class="lead">Les <span data-total></span> études et articles parus dans les numéros 1 à 3. Chaque titre ouvre la source ; « Notre résumé » se déplie juste en dessous, et le numéro mène à la bonne page.</p>
 
 <div class="tools">
 <form role="search" class="sb" id="tf">
@@ -70,12 +70,12 @@
 </thead>
 <tbody id="rows"></tbody>
 </table>
-<div id="empty" hidden style="padding: 24px"><p style="margin: 0 0 12px; color: var(--ink-2)">Aucune lecture ne correspond. Essayez un pays, un public (« exilés », « prison ») ou un mot plus court :</p><div id="trybox" class="try" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div><button type="button" class="press golink" data-clearall>Retirer tous les filtres</button></div>
+<div id="empty" hidden style="padding: 24px"><p style="margin: 0 0 12px; color: var(--ink-2)">Aucune lecture ne correspond. Essayez un pays, un public (« exilés », « prison ») ou un mot plus court :</p><div id="trybox" class="try" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div><button type="button" class="press golink" data-clearall>Retirer tous les filtres</button></div>
 </div>
 </main>
 <footer style="border-top: 1px solid var(--line); background: var(--panel)">
 <div class="wrap" style="padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; color: var(--ink-2)">
-<span style="margin-right: auto; flex: 1 1 420px; line-height: 1.5">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic.</span>
+<span style="margin-right: auto; flex: 1 1 420px; line-height: 1.5">G.E.L.U.L.E.S est préparé par un groupe de soignants et de travailleurs sociaux. On y parle d'« usage pirate » plutôt que de mésusage ou de détournement, et de « vente » plutôt que de trafic.</span>
 <a class="flink" href="mailto:gelule.veille@gmail.com">gelule.veille@gmail.com</a>
 <a class="flink" href="mentions-legales.html">Mentions légales</a>
 </div>

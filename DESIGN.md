@@ -140,6 +140,10 @@ Titres en `text-wrap: balance`, paragraphes en `text-wrap: pretty`. Chiffres tab
 
 ## Layout
 
+Mise en beauté (26/12) : `box-sizing:border-box` partout (boutons 44 px réels). Logo = gélule en image + nom en texte Manrope 800. Haut de page : `gelule-hero.svg` (style carnet des vidéos) à droite dès 1061 px, masquée en dessous. JT : texte à gauche, vidéos à droite. Recherche et lien vers le tableau sur une ligne. Filtres sur une seule ligne dès 1280 px.
+
+Rythme des surfaces (23/12) : fond gris-bleu par défaut ; le JT sur une bande blanche pleine largeur ; le globe dans une bande d'espace pleine largeur (dégradé radial #24305a → #10152b, textes clairs #c9d3e3, puces de lieux translucides). Titres de section 28–36 px (clamp), tracking -0,015em. En-tête : logo réduit à la gélule et au nom (`logo-header.svg`), sans micro-texte. Vidéos : affiche nette et bouton de lecture corail de 72 px, contrôles seulement une fois lancée.
+
 Conteneur de 1160 px, gouttières de 24 px (16 px sur mobile), 56 px entre sections. Points de rupture : 720 px (mobile : chips en défilement horizontal, fiche de lieu en feuille basse, cartes outils sur une colonne), 900 px (barre de sections fixe), 1000 px (outils et vidéos sur deux colonnes). Ordre de la page : numéros, JT, lectures, globe, outils, abonnement.
 
 ## Elevation & Depth
