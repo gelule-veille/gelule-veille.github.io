@@ -20,11 +20,11 @@
 <div class="wrap hdr">
 <a href="./" class="brand"><img class="logo" src="assets/img/logo-header.svg" alt="G.E.L.U.L.E.S, accueil" width="43" height="52"><span class="wm" aria-hidden="true">G<i>.</i>E<i>.</i>L<i>.</i>U<i>.</i>L<i>.</i>E<i>.</i>S</span></a>
 <div class="srch">
-<form role="search" class="sb" id="searchForm" style="display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 14px; background: var(--ground)">
+<form role="search" class="sb" id="searchForm" style="display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 2px 2px 2px 14px; background: var(--ground)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3350" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
 <label for="qb" class="visually-hidden">Chercher une lecture</label>
 <input id="qb" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pop" placeholder="Chercher dans les lectures" style="flex: 1 1 auto; min-width: 0; font: 500 16px/1.2 Manrope, sans-serif; border: 0; padding: 10px 4px; background: transparent; color: var(--ink); outline: none">
-<button type="submit" class="press" style="font: 700 15px/1 Manrope, sans-serif; padding: 12px 16px; border: 0; border-radius: 8px; background: var(--ink); color: #ffffff; cursor: pointer">Chercher</button>
+<button type="submit" class="press" style="font: 700 15px/1 Manrope, sans-serif; min-height: 44px; padding: 12px 16px; border: 0; border-radius: 9px; background: var(--ink); color: #ffffff; cursor: pointer">Chercher</button>
 </form>
 <div id="pop" role="listbox" aria-label="Suggestions" hidden class="pop" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: #ffffff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(31,51,80,0.35); padding: 6px; flex-direction: column"></div>
 </div>
@@ -74,7 +74,7 @@
 <details class="method"><summary>Comment on choisit les lectures</summary><p>La revue de littérature est assistée par une IA, Claude. Nous relisons ensuite les articles suggérés pour sélectionner les plus pertinents. Une attention particulière est portée à éviter l'ethnocentrisme -même si nous sommes conscients des biais inhérents à l'IA et aux inégalités épistémiques.</p></details>
 <div class="lrow">
 <form role="search" class="sb lsb" id="lform"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><label for="ql" class="visually-hidden">Chercher dans les lectures et les résumés</label><input id="ql" type="search" autocomplete="off" placeholder="Un pays, un public, un mot (« prison », « Tunisie »…)"></form>
-<a href="lectures.html" class="press alllink" style="display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 12px 18px; border-radius: 10px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"></path></svg>Voir toutes les lectures dans un tableau</a>
+<a href="lectures.html" class="press alllink" style="display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 12px 18px; border-radius: 10px; background: var(--panel); border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"></path></svg><span class="for-ordi">Voir toutes les lectures dans un tableau</span><span class="for-tel">Toutes les lectures (tableau)</span></a>
 </div>
 <div class="chips" id="themes"></div>
 <div id="res" hidden></div>
@@ -86,8 +86,9 @@
 <div class="mapvp" id="mapvp">
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="space" aria-hidden="true"></div>
-<canvas id="globe" role="img" aria-label="Globe terrestre avec les lieux des lectures"></canvas>
 <div id="rocket" aria-hidden="true"></div>
+<canvas id="globegl" aria-hidden="true"></canvas>
+<canvas id="globe" role="img" aria-label="Globe terrestre avec les lieux des lectures"></canvas>
 <div id="pts"></div>
 <div class="mctl">
 <button type="button" data-zoom="in" aria-label="Zoomer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
