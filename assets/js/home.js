@@ -7,6 +7,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  /* Texte cherché : le contenu de la lecture et le nom de ses thèmes */
+  var hay = function (r) { return norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + (r.res || '') + ' ' + THEMES.filter(function (t) { return r.tags.indexOf(t[0]) >= 0; }).map(function (t) { return t[1]; }).join(' ')); };
+  var tel = function () { return window.matchMedia('(max-width: 720px)').matches; };
   var plural = function (n) { return n + (n > 1 ? ' lectures' : ' lecture'); };
   var delay = function (i) { return (Math.min(i, 10) * 40) + 'ms'; };
   var ICON_DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>';
@@ -22,7 +25,7 @@
   var S = { q: '', theme: null, open: null, mode: 'choice', page: 0, zoom: false, mz: 1, mx: 0, my: 0, place: null, pi: 0, kf: 'all' };
 
   document.querySelectorAll('[data-total]').forEach(function (el) { el.textContent = DATA.length; });
-  function setPh() { $('#qb').placeholder = window.matchMedia('(max-width: 720px)').matches ? 'Chercher une lecture' : 'Chercher dans les ' + DATA.length + ' lectures'; }
+  function setPh() { $('#qb').placeholder = window.matchMedia('(max-width: 720px)').matches ? 'Chercher une lecture' : 'Chercher dans les ' + DATA.length + ' lectures'; var l = $('#ql'); if (l) l.placeholder = tel() ? 'Un pays, un mot…' : 'Un pays, un public, un mot (« prison », « Tunisie »…)'; }
   setPh(); window.matchMedia('(max-width: 720px)').addEventListener('change', setPh);
 
   /* Prochain numéro : le 16 du mois qui suit le dernier numéro paru. */
@@ -80,7 +83,7 @@
   function words() { return norm(S.q).split(/\s+/).filter(function (w) { return w.length > 1; }); }
   function hits() {
     var ws = words();
-    return DATA.filter(function (r) { var h = norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + (r.res || '')); return ws.every(function (w) { return h.indexOf(w) >= 0; }); });
+    return DATA.filter(function (r) { var h = hay(r); return ws.every(function (w) { return h.indexOf(w) >= 0; }); });
   }
   function resItem(r, i, meta) {
     return '<div class="res resrow" style="padding: 12px; border-radius: 8px; border-top: 1px solid var(--line); animation-delay: ' + delay(i) + '">' +
@@ -97,7 +100,7 @@
     }).join('');
     if (!h.length) html = '<p style="margin: 0; padding: 12px; color: var(--ink-2); font-size: 15px">Aucune lecture pour « ' + esc(S.q.trim()) + ' ». Essayez un pays ou un mot plus court.</p>';
     popIdx = -1;
-    html += '<button type="button" class="press" data-goresults style="margin-top: 4px; text-align: left; font: 700 14px/1.3 Manrope, sans-serif; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: transparent; color: var(--blue); cursor: pointer">' + (h.length ? 'Voir les ' + plural(h.length) + ', avec nos résumés' : 'Parcourir les thèmes') + '</button>';
+    html += '<button type="button" class="press" data-goresults style="margin-top: 4px; text-align: left; font: 700 14px/1.3 Manrope, sans-serif; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: transparent; color: var(--blue); cursor: pointer">' + (h.length ? (h.length > 1 ? 'Voir les ' + plural(h.length) + ', avec nos résumés' : 'Voir la lecture, avec notre résumé') : 'Parcourir les thèmes') + '</button>';
     pop.innerHTML = html; pop.hidden = false;
     pop.querySelectorAll('a.res, [data-goresults]').forEach(function (el, i) { el.id = 'opt' + i; el.setAttribute('role', 'option'); el.setAttribute('tabindex', '-1'); });
     qb.setAttribute('aria-expanded', 'true');
@@ -151,7 +154,7 @@
   }
   function trySuggestions() {
     return ['prison', 'Tunisie', 'Algérie', 'exilés', 'décès', 'surdose', 'mineurs', 'Norvège', 'Sahel', 'Turquie'].map(function (w) {
-      var n = norm(w); return [w, DATA.filter(function (r) { return norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + (r.res || '')).indexOf(n) >= 0; }).length];
+      var n = norm(w); return [w, DATA.filter(function (r) { return hay(r).indexOf(n) >= 0; }).length];
     }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
   }
   function emptyState(ws, tl) {
@@ -257,12 +260,12 @@
   /* ---------- Étagère et fenêtre d'un numéro ---------- */
   $('#shelf').innerHTML = ISSUES.map(function (it) {
     return '<div class="item' + (it.isNew ? ' is-cur' : '') + '" data-n="' + it.n + '"><button type="button" class="cover" data-open="' + it.n + '" aria-haspopup="dialog" aria-label="n°' + it.n + ', ' + esc(it.mois) + ' : feuilleter ou télécharger"><img src="' + esc(it.cover) + '" alt="" width="910" height="1287" loading="lazy"><span class="peek" aria-hidden="true">Feuilleter ou télécharger</span>' + (it.isNew ? '<span class="badge">Nouveau</span>' : '') + '</button>' +
-      '<div class="cap"><h2>n°' + it.n + ', ' + esc(it.mois) + pill(it.n) + '</h2><p>' + esc(it.blurb) + '</p><p class="meta">PDF, ' + it.pages + ' pages, ' + esc(it.size) + '</p>' +
-      '<div class="shelf-act"><a class="press sdl' + (it.isNew ? '' : ' sdl-old') + '" href="' + esc(it.pdf) + '" download="' + esc(it.pdfName) + '">' + ICON_DL + 'Télécharger <span class="sz">(PDF, ' + esc(it.size) + ')</span></a>' +
-      '<button type="button" class="press sfl" data-open="' + it.n + '" data-mode="flip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg>Feuilleter</button></div>' + (it.pdfPhone ? '<a class="phonel" href="' + esc(it.pdfPhone) + '" download="' + esc(it.pdfPhoneName) + '">' + ICON_PHONE + 'Version téléphone : une colonne, gros texte</a>' : '') + '</div></div>';
+      '<div class="cap"><h2>n°' + it.n + ', ' + esc(it.mois) + pill(it.n) + '</h2><p>' + esc(it.blurb) + '</p><p class="meta">PDF, ' + it.pages + ' pages, ' + esc(it.size) + '</p>' + (it.pdfPhone ? '<a class="phonel for-ordi" href="' + esc(it.pdfPhone) + '" download="' + esc(it.pdfPhoneName) + '">' + ICON_PHONE + 'Version téléphone, gros texte</a>' : '') +
+      '<div class="shelf-act">' + (it.pdfPhone ? '<a class="press sdl for-tel" href="' + esc(it.pdfPhone) + '" target="_blank" rel="noopener" data-track="telechargement/' + esc(it.pdfPhoneName) + '">' + ICON_PHONE + 'Lire sur téléphone<span class="visually-hidden"> (nouvel onglet)</span></a>' : '') + '<a class="press sdl' + (it.isNew ? '' : ' sdl-old') + (it.pdfPhone ? ' for-ordi' : '') + '" href="' + esc(it.pdf) + '" download="' + esc(it.pdfName) + '">' + ICON_DL + 'Télécharger <span class="sz">(PDF, ' + esc(it.size) + ')</span></a>' +
+      '<button type="button" class="press sfl" data-open="' + it.n + '" data-mode="flip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg>Feuilleter</button></div>' + (it.pdfPhone ? '<a class="phonel for-tel" href="' + esc(it.pdf) + '" download="' + esc(it.pdfName) + '">' + ICON_DL + 'Version à imprimer (A4)</a>' : '') + '</div></div>';
   }).join('');
   $('#vids').innerHTML = ISSUES.filter(function (i) { return i.video; }).map(function (i) {
-    return '<figure class="vid" style="margin: 0"><div class="vframe"><video preload="none" playsinline poster="' + esc(i.videoPoster) + '" data-vid="' + i.n + '"><source src="' + esc(i.video) + '" type="video/mp4">Votre navigateur ne lit pas cette vidéo : <a href="' + esc(i.video) + '">la télécharger</a>.</video><button type="button" class="vplay" data-play aria-label="Regarder le JT du n°' + i.n + ' (' + esc(i.videoDur) + ')"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><p>n°' + i.n + ', ' + esc(i.mois) + ' <span>· ' + esc(i.videoDur) + '</span></p></figure>';
+    return '<figure class="vid" style="margin: 0"><div class="vframe"><video preload="none" playsinline poster="' + esc(i.videoPoster) + '" data-vid="' + i.n + '"><source src="' + esc(i.video) + '" type="video/mp4">Votre navigateur ne lit pas cette vidéo : <a href="' + esc(i.video) + '">la télécharger</a>.</video><button type="button" class="vplay" data-play aria-label="Regarder le JT du n°' + i.n + ' (' + esc(i.videoDur) + ')"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><p>n°' + i.n + ', ' + esc(i.mois) + ' <span>· ' + esc(i.videoDur) + '</span>' + (i.videoSujet ? '<span class="vsuj">' + esc(i.videoSujet) + '</span>' : '') + '</p></figure>';
   }).join('');
   $('#vids').addEventListener('click', function (e) {
     var b = e.target.closest('[data-play]'); if (!b) return;
@@ -310,11 +313,16 @@
       '<h2 style="margin: 0; margin-right: auto; font-size: 22px; font-weight: 800; line-height: 1.2">n°' + cur.n + ', ' + esc(cur.mois) + '</h2>' +
       '<button type="button" class="press round" data-close aria-label="Fermer">' + ICON_X + '</button></div>';
     var dl = '<a class="press big dl" href="' + esc(cur.pdf) + '" download="' + esc(cur.pdfName) + '" style="background: var(--coral); color: #ffffff; text-decoration: none"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Télécharger<small>PDF, ' + esc(cur.size) + '</small></span></a>' + (cur.pdfPhone ? '<a class="phonel" href="' + esc(cur.pdfPhone) + '" download="' + esc(cur.pdfPhoneName) + '">' + ICON_PHONE + 'Ou la version téléphone : une colonne, gros texte, sans zoomer</a>' : '');
+    var phone = cur.pdfPhone && tel(), lire = '';
+    if (phone) {
+      lire = '<a class="press big" href="' + esc(cur.pdfPhone) + '" target="_blank" rel="noopener" data-track="telechargement/' + esc(cur.pdfPhoneName) + '" style="background: var(--coral); color: #ffffff; text-decoration: none">' + ICON_PHONE.replace('width="16" height="16"', 'width="28" height="28"') + '<span>Lire sur téléphone<small>Une colonne, gros texte, sans zoomer</small></span></a>';
+      dl = '<a class="phonel" href="' + esc(cur.pdf) + '" download="' + esc(cur.pdfName) + '">' + ICON_DL + 'Version à imprimer (A4, ' + esc(cur.size) + ')</a>';
+    }
     var body;
     if (S.mode === 'choice') {
       body = '<div class="choice"><img class="mini" src="' + esc(cur.cover) + '" alt="Couverture du n°' + cur.n + '" style="width: 100%; height: auto; border-radius: 6px; box-shadow: 0 18px 32px -16px rgba(31,51,80,0.55)">' +
         '<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><p style="margin: 0 0 6px; font-size: 18px; line-height: 1.5; color: var(--ink-2)">' + esc(cur.blurb) + '</p>' +
-        '<button type="button" class="press big" data-flip style="background: var(--ink); color: #ffffff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg><span>Feuilleter en ligne<small>' + cur.pages + ' pages, sans rien télécharger</small></span></button>' + dl +
+        lire + '<button type="button" class="press big" data-flip style="background: var(--ink); color: #ffffff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"></path><path d="M12 6.5v13"></path></svg><span>Feuilleter en ligne<small>' + cur.pages + ' pages, sans rien télécharger</small></span></button>' + dl +
         (cur.video ? '<button type="button" class="press big" data-video style="background: var(--panel); color: var(--ink); border: 1.5px solid var(--line)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg><span>Regarder le JT de la gélule<small>' + esc(cur.videoDur) + ' en vidéo</small></span></button>' : '') +
         '<h3 style="margin: 14px 0 2px; font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2)">Au sommaire · ' + items.length + ' lectures</h3><div style="display: flex; flex-direction: column">' +
         items.map(function (r, i) { return '<a href="' + esc(r.href) + '" target="_blank" rel="noopener" class="res" style="display: block; padding: 10px 8px; border-radius: 8px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; animation-delay: ' + delay(i) + '"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">' + esc(r.sec) + '</span><span style="display: block; font-weight: 600; font-size: 16px; line-height: 1.4">' + esc(r.t) + '</span></a>'; }).join('') +
@@ -327,7 +335,7 @@
         cur.pageSrc.map(function (src, i) { return '<img class="pg ' + (i === S.page ? 'is-cur' : i < S.page ? 'is-prev' : 'is-next') + '" src="' + esc(src) + '" alt="Page ' + (i + 1) + ' du n°' + cur.n + '">'; }).join('') + '</button>' +
         '<div class="nav"><button type="button" class="press round" data-page="-1" aria-label="Page précédente"' + (S.page === 0 ? ' disabled' : '') + '>' + ICON_L + '</button><p style="margin: 0; font-weight: 700; min-width: 7em; text-align: center" aria-live="polite">Page ' + (S.page + 1) + ' sur ' + n + '</p><button type="button" class="press round" data-page="1" aria-label="Page suivante"' + (S.page >= n - 1 ? ' disabled' : '') + '>' + ICON_R + '</button></div>' +
         (S.page === n - 1 ? finCard(cur) : '') + '<div class="thumbs">' + cur.pageSrc.map(function (src, i) { return '<button type="button" class="th' + (i === S.page ? ' is-on' : '') + '" data-goto="' + i + '" aria-label="Aller à la page ' + (i + 1) + '"><img src="' + esc(src) + '" alt=""></button>'; }).join('') + '</div>' +
-        '<p style="margin: 0; text-align: center; font-size: 15px; color: var(--ink-2)">Sélectionnez la page pour l\'agrandir. <a href="' + esc(cur.pdf) + '" download="' + esc(cur.pdfName) + '" style="font-weight: 700; padding: 6px 2px">Télécharger ce numéro (PDF, ' + esc(cur.size) + ')</a></p></div>';
+        '<p style="margin: 0; text-align: center; font-size: 15px; color: var(--ink-2)">Sélectionnez la page pour l\'agrandir. ' + (phone ? '<a class="rdl" href="' + esc(cur.pdfPhone) + '" target="_blank" rel="noopener" data-track="telechargement/' + esc(cur.pdfPhoneName) + '">Lire en gros texte</a>' : '<a class="rdl" href="' + esc(cur.pdf) + '" download="' + esc(cur.pdfName) + '">Télécharger ce numéro (PDF, ' + esc(cur.size) + ')</a>') + '</p></div>';
     }
     var wasHidden = ov.hidden;
     ov.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="n°' + cur.n + ', ' + esc(cur.mois) + '">' + head + body + '</div>';
@@ -395,8 +403,63 @@
     BASE = Math.min(W, H) * 0.42;
     var r = rnd(42), n = Math.round(W * H / 1800); STARS = [];
     for (var i = 0; i < n; i++) STARS.push([r() * W, r() * H, 0.3 + r() * 1.1, 0.25 + r() * 0.7, r() * 6.28]);
-    Q.starsDrawn = false; GR.key = '';
+    Q.starsDrawn = false; GR.key = ''; if (GPU) GPU.size();
   }
+  /* ---------- Rendu du globe par la carte graphique ----------
+     La carte du monde est peinte une fois dans une texture ; ensuite, tourner ou zoomer ne coûte presque rien.
+     À l'arrêt, le tracé net (d3, canevas 2D) se pose par-dessus. Sans carte graphique : tracé 2D seul. */
+  var GPU = (function () {
+    var c = $('#globegl'), gl = null, TW = 4096;
+    if (!c || !HAS_D3) return null;
+    try { gl = c.getContext('webgl2', { alpha: true, antialias: false, depth: false, failIfMajorPerformanceCaveat: true }); } catch (err) { }
+    if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < TW) return null;
+    var inf = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(inf ? inf.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return null;   /* carte graphique simulée par le processeur : plus lent que le tracé 2D */
+    var VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS = ['#version 300 es', 'precision highp float;', 'uniform vec2 C;uniform float R,px,lod;uniform vec3 rot;uniform sampler2D T;out vec4 o;',
+      'float rg(vec2 p,vec2 c0,float r0,float r1){vec2 d=p-c0;float dr=r1-r0,a=dot(c0,c0)-dr*dr,b=2.*(dot(d,c0)-r0*dr),c=dot(d,d)-r0*r0;return clamp((-b-sqrt(max(b*b-4.*a*c,0.)))/(2.*a),0.,1.);}',
+      'void main(){vec2 p=(gl_FragCoord.xy-C)/R;float r=length(p);if(r>1.17){o=vec4(0.);return;}',
+      'float ga=.35*clamp((1.16-r)/.2,0.,1.);vec3 glow=vec3(120.,180.,220.)/255.;vec4 bg=vec4(glow*ga,ga);',
+      'float z=sqrt(max(0.,1.-r*r)),s0=rot.y,c0=rot.z;float la=asin(clamp(p.y*c0+z*s0,-1.,1.)),lo=rot.x+atan(p.x,z*c0-p.y*s0);',
+      'vec3 m=textureLod(T,vec2(lo/6.2831853+.5,.5-la/3.1415927),lod).rgb;',
+      'vec3 col=mix(vec3(58.,99.,144.),vec3(27.,49.,80.),rg(p,vec2(-.35,.35),.1,1.))/255.;',
+      'col=mix(col,vec3(1.),m.b*.07);col=mix(col,vec3(238.,242.,246.)/255.,m.r);col=mix(col,vec3(159.,176.,196.)/255.,m.g);',
+      'col=mix(col,vec3(10.,20.,40.)/255.,.28*rg(p,vec2(-.3,.3),.2,1.02));',
+      'col=mix(col,vec3(1.),.35*(1.-smoothstep(.5,1.5,abs(r-1.)*R/px)));',
+      'float e=clamp((1.-r)*R+.5,0.,1.);o=mix(bg,vec4(col,1.),e);}'].join('\n');
+    function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['C', 'R', 'px', 'lod', 'rot'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    var api = { ready: false, dead: false,
+      paint: function (land, borders, fine) {            /* terres en rouge, frontières en vert, graticule en bleu */
+        var t = document.createElement('canvas'); t.width = TW; t.height = TW / 2;
+        var x = t.getContext('2d'), P = d3.geoPath(d3.geoEquirectangular().scale(TW / 6.2831853).translate([TW / 2, TW / 4]).precision(0.3), x), w = fine ? 0.9 : 1.6;
+        x.fillStyle = '#000'; x.fillRect(0, 0, TW, TW / 2); x.globalCompositeOperation = 'lighter';
+        x.beginPath(); P(land); x.fillStyle = '#f00'; x.fill();
+        x.beginPath(); P(borders); x.strokeStyle = '#0f0'; x.lineWidth = w; x.stroke();
+        x.beginPath(); P(grat); x.strokeStyle = '#00f'; x.lineWidth = w; x.stroke();
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t); gl.generateMipmap(gl.TEXTURE_2D); api.ready = true;
+      },
+      size: function () { c.width = cv.width; c.height = cv.height; c.style.width = W + 'px'; c.style.height = H + 'px'; },
+      draw: function (R) {
+        var f = -Gl.rot[1] * Math.PI / 180, r = R * DPR;
+        gl.viewport(0, 0, c.width, c.height);
+        gl.uniform2f(U.C, c.width / 2, c.height / 2); gl.uniform1f(U.R, r); gl.uniform1f(U.px, DPR);
+        gl.uniform1f(U.lod, Math.max(0, Math.log(TW / (6.2831853 * r)) / Math.LN2));
+        gl.uniform3f(U.rot, -Gl.rot[0] * Math.PI / 180, Math.sin(f), Math.cos(f));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    c.addEventListener('webglcontextlost', function () { api.dead = true; c.style.display = 'none'; draw(); });
+    return api;
+  })();
+  function gpuOn() { return !!(GPU && GPU.ready && !GPU.dead); }
   function globeMsg(t) { var g = $('#gload'); if (!g) return; if (t) { g.textContent = t; g.hidden = false; } else g.hidden = true; }
   function loadWorld(file, hi) {
     if (!HAS_D3) return;
@@ -404,7 +467,9 @@
       globeMsg('');
       Gl.land = topojson.feature(w, w.objects.countries);
       Gl.borders = topojson.mesh(w, w.objects.countries, function (a, b) { return a !== b; });
-      Gl.hi = hi; draw();
+      Gl.hi = hi;
+      if (GPU && !GPU.dead) try { GPU.paint(Gl.land, Gl.borders, hi); } catch (err) { GPU.dead = true; }
+      draw();
     }).catch(function () { if (!hi) globeMsg('Le globe n\'a pas pu se charger. Choisissez un lieu dans la liste ci-dessous.'); });
   }
   var counts = {}; DATA.forEach(function (r) { r.pl.forEach(function (p) { counts[p] = (counts[p] || 0) + 1; }); });
@@ -431,7 +496,7 @@
   var screenPos = {};
 
   /* Globe allégé : les étoiles scintillent à 5 images/s (pas à chaque image), et sur un appareil lent
-     le globe passe en mode léger (15 images/s, frontières dessinées seulement à l'arrêt). */
+     (sans carte graphique) le globe ne tourne plus tout seul : il reste net et se manipule toujours. */
   function drawStars(force) {
     var now = performance.now(), twinkle = !(reduce || paused || Q.lite);
     if (!force && (!twinkle || now - Q.starsAt < 200)) return;
@@ -444,15 +509,22 @@
     }
     sctx.globalAlpha = 1;
   }
-  function draw(moving) {
+  function draw(moving, sharp) {
     if (!W) resize();
     var t0 = performance.now();
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
     drawStars(!Q.starsDrawn); Q.starsDrawn = true;
     if (!HAS_D3) return;
     var R = BASE * Gl.k;
     proj.translate([W / 2, H / 2]).scale(R).rotate(Gl.rot);
+    if (gpuOn() && !sharp) {
+      GPU.draw(R);
+      if (Q.ink) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); Q.ink = false; }
+      placePoints();
+      if (Gl.k > 2.6 && !Gl.hi && !Gl.loadingHi) { Gl.loadingHi = true; loadWorld('assets/data/countries-50m.json', true); }
+      clearTimeout(Q.sharpT); if (!moving) Q.sharpT = setTimeout(function () { if (!drag && !anim) draw(false, true); }, 160);
+      return;
+    }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); Q.ink = true;
     var gk = W + 'x' + H + 'x' + R.toFixed(1);
     if (GR.key !== gk) {   /* dégradés recalculés seulement si la taille ou le zoom change */
       GR.key = gk;
@@ -476,10 +548,11 @@
     ctx.beginPath(); gpath({ type: 'Sphere' }); ctx.fillStyle = shade; ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
     if (Gl.k > 2.6 && !Gl.hi && !Gl.loadingHi) { Gl.loadingHi = true; loadWorld('assets/data/countries-50m.json', true); }
+    if (sharp) return;
     placePoints();
     var dt = performance.now() - t0;
     Q.ema = Q.ema * 0.9 + dt * 0.1;
-    if (!Q.lite && Q.ema > 14) { Q.slow++; if (Q.slow > 20) { Q.lite = true; vp.classList.add('lite'); W = 0; } /* W = 0 : le prochain dessin recrée le canevas en basse densité */ } else Q.slow = 0;
+    if (!Q.lite && Q.ema > 14) { Q.slow++; if (Q.slow > 20) { Q.lite = true; Gl.spin = false; vp.classList.add('lite'); W = 0; setTimeout(function () { draw(); }, 0); } /* W = 0 : le prochain dessin recrée le canevas en basse densité */ } else Q.slow = 0;
   }
   function placePoints() {
     var center = [-Gl.rot[0], -Gl.rot[1]], inv = 1;
@@ -489,7 +562,7 @@
       var on = d3.geoDistance(ll, center) < Math.PI / 2 - 0.03;
       var p = on ? proj(ll) : null;
       screenPos[id] = p;
-      b.style.left = p ? p[0] + 'px' : '-999px'; b.style.top = p ? p[1] + 'px' : '-999px';
+      if (p) b.style.transform = 'translate3d(' + p[0].toFixed(2) + 'px,' + p[1].toFixed(2) + 'px,0)';
       b.classList.toggle('off', !on);
       b.classList.toggle('is-sel', id === S.place);
       if (on && id !== S.place) vis.push({ ids: [id], c: counts[id], x: p[0], y: p[1] });
@@ -518,7 +591,7 @@
       }).join('');
     }
     var cb = clu.children;
-    for (var g = 0; g < groups.length; g++) { cb[g].style.left = groups[g].x + 'px'; cb[g].style.top = groups[g].y + 'px'; }
+    for (var g = 0; g < groups.length; g++) cb[g].style.transform = 'translate3d(' + groups[g].x.toFixed(2) + 'px,' + groups[g].y.toFixed(2) + 'px,0)';
     positionPopup();
   }
 
@@ -530,23 +603,23 @@
     raf = null;
     if (!visible || document.hidden || still()) return;
     if (now - lastAct > 60000) return; /* une minute sans geste : on s'arrête, étoiles fixes */
-    var spinning = Gl.spin && !S.place && !drag && !anim, step = Q.lite && spinning ? 66 : 32; /* 30 images/s, 15 en mode léger */
-    if (now - lastFrame >= step) {
-      if (spinning) Gl.rot[0] += 0.12 * (now - lastFrame > 200 ? 1 : (now - lastFrame) / 32);
-      lastFrame = now;
-      draw(spinning);
-      if (Q.lite && spinning) { clearTimeout(Q.fullT); Q.fullT = setTimeout(function () { draw(false); }, 120); }
+    var spinning = Gl.spin && !S.place && !drag && !anim, dt = Math.min(100, now - lastFrame);
+    if (!spinning) { lastFrame = now; drawStars(); }              /* à l'arrêt : seules les étoiles scintillent */
+    else if (gpuOn() || now - lastFrame >= 32) {                  /* carte graphique : cadence de l'écran ; sinon 30 images/s */
+      Q.gap = dt > (gpuOn() ? 30 : 55) ? (Q.gap || 0) + 1 : Math.max(0, (Q.gap || 0) - 1);
+      lastFrame = now; Gl.rot[0] += 0.00375 * dt; draw(true);
+      if (Q.gap > 40) { Q.lite = true; Gl.spin = false; vp.classList.add('lite'); draw(); }   /* l'appareil ne suit pas : globe immobile et net plutôt que saccadé */
     }
     raf = requestAnimationFrame(loop);
   }
   function kick() { lastAct = performance.now(); if (still()) { draw(); return; } if (!raf) raf = requestAnimationFrame(loop); }
-  function pauseSpin() { Gl.spin = false; kick(); clearTimeout(Gl.idleT); Gl.idleT = setTimeout(function () { if (!still()) { Gl.spin = true; kick(); } }, 8000); }
+  function pauseSpin() { Gl.spin = false; kick(); clearTimeout(Gl.idleT); Gl.idleT = setTimeout(function () { if (!still() && !Q.lite) { Gl.spin = true; kick(); } }, 8000); }
   function setPaused(v) {
     paused = v; try { localStorage.setItem('gelules-pause', v ? '1' : '0'); } catch (err) { }
     vp.classList.toggle('paused', v); document.querySelector('#carte').classList.toggle('paused', v);
     var b = vp.querySelector('[data-zoom="pause"]');
     b.setAttribute('aria-pressed', v); b.setAttribute('aria-label', v ? 'Relancer les animations' : 'Mettre en pause les animations');
-    if (v) { Gl.spin = false; rocketLayer.innerHTML = ''; spaceLayer.innerHTML = ''; draw(); } else { Gl.spin = !reduce; kick(); }
+    if (v) { Gl.spin = false; rocketLayer.innerHTML = ''; spaceLayer.innerHTML = ''; draw(); } else { Gl.spin = !reduce && !Q.lite; kick(); }
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else if (S.place && window.matchMedia('(max-width: 720px)').matches) { placeReturn = null; closePlace(); } }).observe(vp);
   else visible = true;
@@ -568,7 +641,14 @@
   }
   var placeReturn = null;
   function focusPlace(id, from) {
-    S.place = id; S.pi = 0; placeReturn = from || null; renderPopup(true); flyTo(LL(id), Math.max(Gl.k, 2.4)); pushState();
+    S.place = id; S.pi = 0; placeReturn = from || null; renderPopup(true);
+    var ll = LL(id), k2 = Math.max(Gl.k, 2.4);
+    if (tel()) {   /* le globe remonte en haut de l'écran et le lieu se place au milieu de la partie visible */
+      var r = vp.getBoundingClientRect(), vis = Math.min(r.height, window.innerHeight - $('#mpop').offsetHeight);
+      window.scrollTo({ top: window.scrollY + r.top, behavior: reduce ? 'auto' : 'smooth' });
+      ll = [ll[0], ll[1] - Math.asin(Math.min(0.9, Math.max(0, (H - vis) / 2 / (BASE * k2)))) * 180 / Math.PI];
+    }
+    flyTo(ll, k2); pushState();
     if (from) { var c = $('#mpop [data-unpick]'); if (c) c.focus({ preventScroll: true }); }
   }
   function closePlace() {
@@ -588,12 +668,12 @@
     var pi = Math.min(S.pi, items.length - 1), r = items[pi], iss = issueBy[r.n], P = PLACES[S.place];
     pop.setAttribute('aria-label', P.label);
     pop.innerHTML = '<div class="mhead"><p style="margin: 0; margin-right: auto; font-weight: 800; font-size: 16px; line-height: 1.25; min-width: 0">' + esc(P.label) + (items.length > 1 ? '' : ' <span style="font-weight: 600; color: var(--ink-2)">· 1 lecture</span>') + '</p>' + (items.length > 1 ? '<span class="mpager"><button type="button" class="press mclose" data-lect="-1" aria-label="Lecture précédente"' + (pi === 0 ? ' disabled' : '') + '>' + ICON_L + '</button><span class="mpage" aria-live="polite"><span class="visually-hidden">Lecture </span>' + (pi + 1) + '<span aria-hidden="true">/</span><span class="visually-hidden"> sur </span>' + items.length + '</span><button type="button" class="press mclose" data-lect="1" aria-label="Lecture suivante"' + (pi >= items.length - 1 ? ' disabled' : '') + '>' + ICON_R + '</button></span>' : '') + '<button type="button" class="press mclose" data-unpick aria-label="Fermer">' + ICON_X + '</button></div>' +
-      '<div class="mcard">' + (r.thumb ? '<button type="button" class="mthumb" data-gopage="' + r.n + ',' + r.tpage + '" aria-label="Voir ce passage dans le n°' + r.n + ', page ' + r.tpage + '"><img src="' + esc(r.thumb) + '" alt=""><span class="mthumb-l">Dans le n°' + r.n + ', p. ' + r.tpage + ' · feuilleter</span></button>' : '') +
-      '<span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">n°' + r.n + ' · ' + esc(r.sec) + '</span>' +
+      '<div class="mcard"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark)">n°' + r.n + ' · ' + esc(r.sec) + '</span>' +
       '<h4 style="margin: 4px 0 4px; font-size: 18px; line-height: 1.3; font-weight: 800">' + esc(r.t) + '</h4>' +
       '<p style="margin: 0 0 10px; font-size: 13px; color: var(--ink-2)">' + esc(r.src) + ' · ' + fmtD(r.d) + '</p>' +
       '<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.5">' + esc(r.res) + '</p>' +
-      '<div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="press" href="' + esc(iss.pdf) + '" download="' + esc(iss.pdfName) + '" style="display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; background: var(--coral); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px">' + ICON_DL + 'Télécharger le n°' + r.n + '</a>' +
+      (r.thumb ? '<button type="button" class="mthumb" data-gopage="' + r.n + ',' + r.tpage + '" aria-label="Voir ce passage dans le n°' + r.n + ', page ' + r.tpage + '"><img src="' + esc(r.thumb) + '" alt=""><span class="mthumb-l">Dans le n°' + r.n + ', p. ' + r.tpage + ' · feuilleter</span></button>' : '') +
+      '<div style="display: flex; flex-wrap: wrap; gap: 8px">' + (iss.pdfPhone && tel() ? '<a class="press" href="' + esc(iss.pdfPhone) + '" target="_blank" rel="noopener" data-track="telechargement/' + esc(iss.pdfPhoneName) + '" style="display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; background: var(--coral); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px">' + ICON_PHONE + 'Lire le n°' + r.n + '</a>' : '<a class="press" href="' + esc(iss.pdf) + '" download="' + esc(iss.pdfName) + '" style="display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; background: var(--coral); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px">' + ICON_DL + 'Télécharger le n°' + r.n + '</a>') +
       '<a class="docx press" href="' + esc(r.href) + '" target="_blank" rel="noopener">' + ICON_EXT + 'Voir la source</a></div></div>' +
       '';
     if (newPopup || pop.hidden) { pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = ''; }
@@ -637,7 +717,7 @@
     delete pts[e.pointerId];
     if (!drag) return;
     var wasClick = !drag.moved && !drag.pinch;
-    if (Object.keys(pts).length === 0) { drag = null; vp.classList.remove('is-drag'); kick(); }
+    if (Object.keys(pts).length === 0) { drag = null; vp.classList.remove('is-drag'); draw(); kick(); }
     else if (drag.pinch) drag = null;
     if (click && wasClick && S.place) closePlace();
   }
@@ -708,7 +788,7 @@
   $('#places').addEventListener('click', function (e) {
     var m = e.target.closest('.morebtn');
     if (m) { var open = $('#places').classList.toggle('is-fold') === false; m.setAttribute('aria-expanded', open); m.textContent = open ? 'Moins de lieux' : 'Tous les lieux (' + ids.length + ')'; return; }
-    var b = e.target.closest('[data-place]'); if (b) { vp.scrollIntoView({ behavior: 'smooth', block: 'center' }); focusPlace(b.dataset.place, b); } });
+    var b = e.target.closest('[data-place]'); if (b) { if (!tel()) vp.scrollIntoView({ behavior: 'smooth', block: 'center' }); focusPlace(b.dataset.place, b); } });
   window.addEventListener('resize', function () { resize(); draw(); });
 
   /* ---------- La fusée « Saroukh », de temps en temps ---------- */

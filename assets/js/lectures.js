@@ -6,6 +6,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  var hay = function (r) { return norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + r.pub + ' ' + (r.res || '') + ' ' + THEMES.filter(function (t) { return r.tags.indexOf(t[0]) >= 0; }).map(function (t) { return t[1]; }).join(' ')); };
   var dkey = function (d) { var p = d.split('/'); return p.length === 3 ? (+p[2]) * 10000 + (+p[1]) * 100 + (+p[0]) : (+p[1]) * 10000 + (+p[0]) * 100; };
   var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var fmtD = function (d) { var p = String(d).split('/'); return p.length === 3 ? (+p[0]) + ' ' + MOIS[+p[1] - 1] + ' 20' + p[2] : p.length === 2 ? MOIS[+p[0] - 1] + ' 20' + p[1] : d; };
@@ -37,7 +38,7 @@
     var ws = norm(S.q).split(/\s+/).filter(function (w) { return w.length > 1; });
     var base = DATA.filter(function (r) {
       if (S.num !== 'all' && r.n !== +S.num) return false;
-      var h = norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + r.pub + ' ' + (r.res || ''));
+      var h = hay(r);
       return ws.every(function (w) { return h.indexOf(w) >= 0; });
     });
     var list = base.filter(function (r) { return !S.theme || r.tags.indexOf(S.theme) >= 0; });
@@ -59,7 +60,7 @@
     $('#clear').hidden = !filtered;
     $('#empty').hidden = list.length > 0;
     if (!list.length) {
-      var sug = ['prison', 'Tunisie', 'Algérie', 'exilés', 'décès', 'surdose', 'mineurs', 'Norvège', 'Sahel', 'Turquie'].map(function (w) { var n = norm(w); return [w, DATA.filter(function (r) { return norm(r.t + ' ' + r.src + ' ' + r.pays + ' ' + r.sec + ' ' + r.pub + ' ' + (r.res || '')).indexOf(n) >= 0; }).length]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
+      var sug = ['prison', 'Tunisie', 'Algérie', 'exilés', 'décès', 'surdose', 'mineurs', 'Norvège', 'Sahel', 'Turquie'].map(function (w) { var n = norm(w); return [w, DATA.filter(function (r) { return hay(r).indexOf(n) >= 0; }).length]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
       $('#trybox').innerHTML = sug.map(function (x) { return '<button type="button" class="chip trychip" data-try="' + esc(x[0]) + '">' + esc(x[0]) + '<span class="cnt">' + x[1] + '</span></button>'; }).join('');
     }
     saveUrl();

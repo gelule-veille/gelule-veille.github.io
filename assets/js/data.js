@@ -5,7 +5,7 @@ window.GELULES = {
    "n": 3,
    "mois": "décembre 2026",
    "isNew": true,
-   "blurb": "À la une, le Royaume-Uni ; aussi la prison et l'exil.",
+   "blurb": "En Irlande du Nord, la prégabaline passe de 1 % à 40 % des décès liés aux drogues. Aussi la prison et l'exil.",
    "pages": 3,
    "size": "800 Ko",
    "pageSrc": [
@@ -21,7 +21,8 @@ window.GELULES = {
    "pdfPhoneName": "GELULES-n03-decembre-2026-telephone.pdf",
    "sizePhone": "800 Ko",
    "video": "videos/GELULES-n03-JT.mp4",
-   "videoPoster": "assets/img/videos/jt-n03.webp",
+   "videoPoster": "assets/img/videos/jt-n03-titre.webp",
+   "videoSujet": "L'exil, la prison, les décès et la parole des personnes concernées.",
    "videoDur": "3 min 13"
   },
   {
@@ -41,7 +42,8 @@ window.GELULES = {
    "pdf": "numeros/GELULES-n02-novembre-2026.pdf",
    "pdfName": "GELULES-n02-novembre-2026.pdf",
    "video": "videos/GELULES-n02-JT.mp4",
-   "videoPoster": "assets/img/videos/jt-n02.webp",
+   "videoPoster": "assets/img/videos/jt-n02-titre.webp",
+   "videoSujet": "L'Australie, Tel-Aviv, la place du Pont à Lyon et le Yémen.",
    "videoDur": "3 min"
   },
   {
