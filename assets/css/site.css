@@ -220,13 +220,13 @@ a.press.is-done .chk{stroke-dasharray:24;animation:draw .45s var(--ease) both}
 /* Globe */
 .mapvp{aspect-ratio:2/1;background:radial-gradient(ellipse at 50% 45%,#1a2a46 0%,#0b1426 70%);border-color:#0b1426;cursor:grab;touch-action:pan-y}
 .mapvp.is-drag{cursor:grabbing}
-#globe{position:absolute;inset:0;display:block}
+#globe,#globegl{position:absolute;inset:0;display:block}
 #pts{position:absolute;inset:0;pointer-events:none}
-#pts .pt{pointer-events:auto;transition:none;transform:none}
+#pts .pt{left:0;top:0;pointer-events:auto;transition:none;will-change:transform}
 .pt.off{display:none}
 .pt .dot{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.5)}
 #rocket{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.rocket{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.rocket{position:absolute;left:0;top:0;will-change:transform}
 .rocket .flame{transform-origin:44px 35px;animation:flame .12s ease-in-out infinite alternate}
 @keyframes flame{from{transform:scaleX(.75)}to{transform:scaleX(1.15)}}
 .mleg{background:rgba(255,255,255,.92)}
@@ -236,7 +236,7 @@ a.press.is-done .chk{stroke-dasharray:24;animation:draw .45s var(--ease) both}
 @media (max-width:720px){.mleg span:last-child{display:none}.mleg{font-size:12px;padding:6px 8px;gap:4px 10px}}
 #stars{position:absolute;inset:0;display:block}
 #space{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.astro{position:absolute;left:0;top:0;will-change:transform;opacity:.92;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.astro{position:absolute;left:0;top:0;will-change:transform;opacity:.92}
 
 .mctl [data-zoom="pause"] .i-play{display:none}
 .mctl [data-zoom="pause"][aria-pressed="true"] .i-pause{display:none}
@@ -484,3 +484,43 @@ main > section > h2{font-size:clamp(28px,2.6vw,36px) !important;letter-spacing:-
 .tool .docx{padding:10px 12px}
 .tool .dlb,.tool .docx{font-size:14px}
 .cap .phonel{margin-top:8px}
+/* ---------- Correctifs (01/01) ---------- */
+/* La fiche d'un lieu est blanche : son texte ne doit pas hériter du blanc de la bande d'espace */
+#carte .mpop{color:var(--ink)}
+/* fiche du globe sur téléphone : la barre d'actions descend jusqu'au bord de la feuille */
+@media (max-width:720px){.mcard>div:last-child{bottom:-24px;margin-bottom:-24px;padding-bottom:24px}}
+
+/* ---------- Suites de la critique (01/01) ---------- */
+/* Téléphone : la version téléphone passe devant, l'A4 devient le lien secondaire */
+.for-tel{display:none !important}
+@media (max-width:720px){.for-ordi{display:none !important}.for-tel{display:inline-flex !important}span.for-tel{display:inline !important}}
+/* Étagère : boutons alignés en bas, jamais plus larges que la couverture */
+.item .cap{display:flex;flex-direction:column;flex:1 1 auto;align-items:stretch}
+.cap .shelf-act{margin-top:auto;padding-top:12px}
+.cap .phonel{align-self:flex-start;margin-top:0}
+@media (min-width:721px){.cap p:not(.meta){min-height:0}}
+@media (min-width:721px) and (max-width:1100px){.shelf-act{flex-direction:column;flex-wrap:nowrap}.shelf-act .sdl,.shelf-act .sfl{justify-content:center;flex:0 0 auto}}
+/* Cibles de 44 px et focus visible partout */
+.phonel,.method summary,.sum summary,.golink,.tool.kit .dlb,.tool.kit .docx{min-height:44px}
+.phonel{align-items:center}.phonel svg{margin-top:0}
+.rdl{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.big small{opacity:1}
+/* JT : le bouton se pose sur la Terre, sous la gélule */
+.vplay{top:64%}
+.vid .vsuj{display:block;margin-top:2px;font-size:15px;line-height:1.45}
+/* Fiche de lieu : le texte d'abord, l'extrait ensuite, sans rien masquer du graphique */
+.mthumb{max-height:none;margin:0 0 14px}
+.mthumb::after{display:none}
+.mthumb-l{position:static;display:block;border-radius:0;background:var(--ground);color:var(--ink);border-top:1px solid var(--line);text-align:left;font-size:13px;padding:9px 12px}
+/* Haut de page : de l'air entre la gélule et les accès rapides */
+.hero-g{top:16px;width:330px}
+@media (max-width:1200px){.hero-g{top:44px;width:270px}}
+@media (min-width:1001px) and (max-width:1160px){#themes,#kitf,#places{gap:6px}#themes .chip,#kitf .chip,#places .chip{font-size:14px !important;padding:8px 6px 8px 9px !important;gap:4px !important}#themes .cnt,#kitf .cnt,#places .cnt{padding:3px 6px !important}}
+/* Liseuse : la carte de fin tient dans l'écran */
+@media (min-width:721px){.stage{width:min(100%,calc((100vh - 352px)*.707))}}
+@media (max-width:720px){
+.tool.kit>p:not([style]){display:block;-webkit-line-clamp:none}
+.mctl{flex-direction:row}
+.mapvp.has-place .mctl{display:none}
+}
